@@ -4,6 +4,7 @@ function fold(value: string) {
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
+    .replace(/(^|\s)\.net\b/g, "$1dotnet")
     .replace(/\bc\s*#/g, "csharp")
     .replace(/\bc\s*\+\+/g, "cplusplus")
     .replace(/[’'‘´\x60ʼ]/g, "")
@@ -12,6 +13,7 @@ function fold(value: string) {
 }
 const compact = (s: string) => s.replaceAll(" ", "");
 const aliases = new Map([
+  ["net", "dotnet"],
   ["ts", "typescript"],
   ["js", "javascript"],
   ["c sharp", "csharp"],
@@ -56,11 +58,13 @@ function close(a: string, b: string) {
 export function indexEntry(title: string, keywords: string[], info: string) {
   const name = fold(title);
   const terms = keywords.map(fold);
+  const tags = new Set(terms.flatMap((t) => [compact(t), ...t.split(" ")]));
   return {
     title,
     key: compact(name),
     words: name.split(" "),
-    tags: new Set(terms.flatMap((t) => [compact(t), ...t.split(" ")])),
+    tags,
+    tagList: [...tags],
     info: fold(info).split(" "),
   };
 }
@@ -89,7 +93,7 @@ export function searchQuery(text: string) {
       else if (term.length >= 3 && entry.key.includes(term)) score += 60;
       else if (
         term.length >= 3 &&
-        [...entry.tags].some((t) => t.startsWith(term))
+        entry.tagList.some((t) => t.startsWith(term))
       )
         score += 50;
       else if (term.length >= 3 && entry.info.some((t) => t.startsWith(term)))

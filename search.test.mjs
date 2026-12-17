@@ -51,6 +51,7 @@ assert.deepEqual(matches("TS"), matches("TypeScript"));
 assert.deepEqual(matches("node.js"), matches("nodejs"));
 assert.ok(matches("Go docker").includes("GEOVA"));
 assert.ok(!matches("go").includes("Lextli"));
+assert.deepEqual(matches(".NET"), ["Trazal"]);
 assert.deepEqual(matches("C++"), []);
 assert.deepEqual(matches("???"), []);
 assert.equal(matches(" ").length, index.length);
