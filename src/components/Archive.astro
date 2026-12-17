@@ -48,6 +48,7 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
   >
     <a
       id="prev"
+      role="link"
       aria-label="Página anterior"
       href={page > 1 ? href(page - 1) : undefined}
       aria-disabled={page === 1}
@@ -67,6 +68,7 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
     ))}
     <a
       id="next"
+      role="link"
       aria-label="Página siguiente"
       href={page < total ? href(page + 1) : undefined}
       aria-disabled={page === total}

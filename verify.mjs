@@ -65,3 +65,8 @@ for (const [base, size, count] of [
 console.log(
   files.length + " páginas verificadas, " + projects.length + " proyectos",
 );
+
+for (const path of ["proyectos","certificaciones"]) {
+  const doc = readFileSync("dist/"+path+"/index.html","utf8");
+  assert.match(doc, /<a [^>]*id="prev"[^>]*role="link"[^>]*aria-disabled="true"/);
+}
