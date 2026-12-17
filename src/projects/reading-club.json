@@ -2,7 +2,7 @@
   "name": "Reading Club",
   "order": 5,
   "platform": "Web",
-  "cover": "/img/reading-club.webp",
+  "cover": "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779259382/Reading_1_xxxlo2.png",
   "color": "#c4b8a5",
   "summary": "Plataforma de libros y clubs de lectura para comunidades de lectores.",
   "description": "Plataforma social para amantes de la lectura donde pueden crear y unirse a clubs de lectura, compartir reseñas, organizar sesiones de discusión y descubrir nuevos libros basados en sus intereses.",

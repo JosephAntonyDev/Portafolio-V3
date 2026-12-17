@@ -29,6 +29,7 @@ export const collections = {
       github: z.url().optional(),
       period: z.string().optional(),
       demoLabel: z.string().optional(),
+      related: z.object({ slug: z.string(), label: z.string() }).optional(),
       demo: z.url().optional(),
       galleryLayout: z.object({
         mobile: z.boolean().optional(),

@@ -1,11 +1,12 @@
 {
   "name": "Axolotl Software Dev",
+  "related": { "slug": "sovira", "label": "Ver Sovira" },
   "platform": "Web",
   "order": -6,
   "cover": "/img/asd-web.jpg",
   "color": "#224f52",
   "summary": "Sitio de ASD, el estudio de software que estoy fundando con otros tres ingenieros.",
-  "description": "En Chiapas estamos creando Axolotl Software Dev. El sitio del estudio explica cómo trabajamos, desde la definición de un producto hasta su desarrollo. El movimiento del ajolote y las transiciones acompañan el recorrido por servicios y productos.",
+  "description": "En Chiapas estamos creando Axolotl Software Dev. Sovira es nuestro primer proyecto. El sitio del estudio explica cómo trabajamos, desde la definición de un producto hasta su desarrollo. El movimiento del ajolote y las transiciones acompañan el recorrido por servicios y productos.",
   "features": [
     "Presentación de servicios y proceso de desarrollo",
     "Catálogo de productos del estudio",

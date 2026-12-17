@@ -38,7 +38,7 @@ const limit = mobile ? 4 : 6;
     class:list={["shots", { mobile }]}
     style={{
       "--units": total + wide.length,
-      "--cols": Math.min(total, mobile ? 4 : 3),
+      "--cols": !mobile && total === 4 ? 2 : Math.min(total, mobile ? 4 : 3),
     }}
   >
     {items.map(({ url, caption, preview }, i) => (

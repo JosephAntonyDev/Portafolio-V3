@@ -36,29 +36,41 @@ const { data: p } = project;
               {p.demoLabel ?? "Ver demostración"} ↗
             </a>
           )}
+          {p.related && (
+            <a href={"/proyectos/" + p.related.slug + "/"}>
+              {p.related.label} →
+            </a>
+          )}
           {p.github && <a href={p.github}>GitHub ↗</a>}
         </div>
       </div>
       <Cover project={project} priority />
     </div>
-    <section class="details">
-      <div>
-        <h2>Cómo funciona</h2>
-        <ul>
-          {p.features.map((f) => (
-            <li>{f}</li>
-          ))}
-        </ul>
-      </div>
-      {p.stages ? (
-        <Stages stages={p.stages} current={p.tech} />
-      ) : (
+    {(p.features.length > 0 ||
+      p.tech.length > 0 ||
+      p.platforms ||
+      p.stages) && (
+      <section class="details">
         <div>
-          <h2>{p.tech.length ? "Tecnologías" : "Plataformas previstas"}</h2>
-          <p>{p.tech.length ? p.tech.join(" · ") : p.platforms?.join(" · ")}</p>
+          <h2>Cómo funciona</h2>
+          <ul>
+            {p.features.map((f) => (
+              <li>{f}</li>
+            ))}
+          </ul>
         </div>
-      )}
-    </section>
+        {p.stages ? (
+          <Stages stages={p.stages} current={p.tech} />
+        ) : (
+          <div>
+            <h2>{p.tech.length ? "Tecnologías" : "Plataformas previstas"}</h2>
+            <p>
+              {p.tech.length ? p.tech.join(" · ") : p.platforms?.join(" · ")}
+            </p>
+          </div>
+        )}
+      </section>
+    )}
     {p.gallery.length > 0 && <Gallery project={project} />}
   </div>
 </Layout>

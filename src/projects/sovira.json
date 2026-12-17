@@ -1,0 +1,14 @@
+{
+  "name": "Sovira",
+  "related": { "slug": "asd", "label": "Conocer ASD" },
+  "platform": "Móvil",
+  "also": ["Web"],
+  "order": -5.5,
+  "cover": "/img/sovira.webp",
+  "color": "#E6007E",
+  "period": "Dic 2026 – Actualidad",
+  "summary": "Aplicación para comercios en desarrollo desde diciembre de 2026.",
+  "description": "Sovira es el primer proyecto de Axolotl Software Dev. Es una aplicación para comercios en desarrollo desde diciembre de 2026.",
+  "features": [],
+  "tech": []
+}

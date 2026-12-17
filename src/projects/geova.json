@@ -2,7 +2,7 @@
   "name": "GEOVA",
   "order": 3,
   "platform": "Web",
-  "cover": "/img/geova.webp",
+  "cover": "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779014412/Geova_bmiwj1.jpg",
   "color": "#93b4d1",
   "summary": "Sistema inteligente de medición y análisis para proyectos de ingeniería civil con IoT.",
   "description": "Sistema inteligente de medición y análisis para proyectos de ingeniería civil. Utiliza sensores IoT con Raspberry Pi y ESP32 para recopilar datos en tiempo real, procesarlos con Python y visualizarlos en dashboards interactivos.",
