@@ -26,7 +26,7 @@ El catálogo utiliza nueve entradas por página y las certificaciones diez. Las 
 
 ## Publicación
 
-Se sirve dist/ en la raíz de un dominio. El valor site en astro.config.mjs solo genera enlaces canónicos y el sitemap. No configura DNS ni transfiere el dominio. Para probar con una ruta de subdirectorio habría que adaptar los enlaces absolutos.
+Cada push a `main` activa [GitHub Actions](https://github.com/JosephAntonyDev/Portafolio-V3/actions/workflows/pages.yml). Si pasan `npm run check`, `npm run build` y `npm test`, GitHub Pages publica `dist/` en [josephantony.dev](https://josephantony.dev/). El dominio se administra en Settings → Pages de Portafolio-V3. El valor site en astro.config.mjs solo genera enlaces canónicos y el sitemap. No configura DNS ni transfiere el dominio. Para probar con una ruta de subdirectorio habría que adaptar los enlaces absolutos.
 
 La dependencia transitiva css-what se fija en 8.1.0 por las alertas de la rama 7. Revisa esta excepción al actualizar Astro y SVGO.
 
