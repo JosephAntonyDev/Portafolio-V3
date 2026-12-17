@@ -49,6 +49,8 @@
   ],
   "demo": "https://frimeet.app/",
   "demoLabel": "Visitar la landing",
+  "captions": ["Sitio web", "Mapa", "Recompensas"],
+  "galleryLayout": { "wide": [1] },
   "gallery": [
     "/img/frimeet.webp",
     "/img/frimeet-mapa.webp",

@@ -30,6 +30,11 @@ export const collections = {
       period: z.string().optional(),
       demoLabel: z.string().optional(),
       demo: z.url().optional(),
+      galleryLayout: z.object({
+        mobile: z.boolean().optional(),
+        wide: z.array(z.number().int().positive()).optional(),
+      }).optional(),
+      captions: z.array(z.string()).optional(),
       gallery: z.array(z.string()).default([]),
       highlight: z.number().optional(),
     }),

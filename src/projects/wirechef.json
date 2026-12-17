@@ -23,5 +23,6 @@
     "Filtros avanzados por categoría, estado y mesa"
   ],
   "github": "https://github.com/JosephAntonyDev/WireChef",
+  "galleryLayout": { "mobile": true },
   "gallery": ["/img/wirechef-0.webp", "/img/wirechef-1.webp"]
 }

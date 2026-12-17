@@ -13,6 +13,8 @@
     "Juegos de memoria y 540 preguntas de trivia"
   ],
   "tech": ["Flutter", "TypeScript", "Cloudflare Workers", "D1", "Hono"],
+  "captions": ["Inicio", "Tu memoria", "Repaso", "Sitio web"],
+  "galleryLayout": { "wide": [4] },
   "gallery": [
     "/img/lextli.webp",
     "/img/memoria.webp",

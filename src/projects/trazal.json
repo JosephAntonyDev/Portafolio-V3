@@ -16,5 +16,6 @@
   "demo": "https://trazal-mockup.vercel.app/",
   "demoLabel": "Explorar prototipo",
   "period": "Oct 2026 – Actualidad",
+  "captions": ["Sitio web"],
   "gallery": ["/img/trazal-web.jpg"]
 }

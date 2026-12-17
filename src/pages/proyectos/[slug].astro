@@ -1,4 +1,5 @@
 ---
+import Gallery from "../../components/Gallery.astro";
 import Stages from "../../components/Stages.astro";
 import Layout from "../../components/Layout.astro";
 import Cover from "../../components/Cover.astro";
@@ -58,38 +59,8 @@ const { data: p } = project;
         </div>
       )}
     </section>
-    {p.gallery.length > 0 && (
-      <section>
-        <h2>Galería</h2>
-        <div class="gallery">
-          {p.gallery.map((url, i) => (
-            <a href={url}>
-              <img
-                src={url.replace("w_1200/", "w_560/")}
-                alt={p.name + " · Captura " + (i + 1)}
-                loading="lazy"
-              />
-            </a>
-          ))}
-        </div>
-      </section>
-    )}
+    {p.gallery.length > 0 && <Gallery project={project} />}
   </div>
-  {p.gallery.length > 0 && (
-    <dialog id="viewer" aria-label="Galería ampliada">
-      <div class="viewerBar">
-        <span aria-live="polite"></span>
-        <button aria-label="Cerrar galería" id="dismiss">
-          Cerrar ×
-        </button>
-      </div>
-      <img alt="" />
-      <div class="viewerBar">
-        <button id="previous">← Anterior</button>
-        <button id="following">Siguiente →</button>
-      </div>
-    </dialog>
-  )}
 </Layout>
 <script>
   const back = document.querySelector<HTMLAnchorElement>("#back")!;
@@ -97,45 +68,5 @@ const { data: p } = project;
     const from = new URL(document.referrer);
     if (from.origin === location.origin && from.pathname === "/proyectos/")
       back.href = from.href;
-  }
-  const dialog = document.querySelector<HTMLDialogElement>("#viewer");
-  if (dialog) {
-    const anchors = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>(".gallery a"),
-    );
-    let current = 0;
-    const photo = dialog.querySelector("img")!;
-    const counter = dialog.querySelector("span")!;
-    function display(i: number) {
-      current = (i + anchors.length) % anchors.length;
-      const link = anchors[current];
-      photo.alt = link.querySelector("img")!.alt;
-      counter.textContent = current + 1 + " / " + anchors.length;
-      photo.onerror = () =>
-        (counter.textContent = "No se pudo cargar la imagen");
-      photo.src = link.href;
-    }
-    anchors.forEach(
-      (link, i) =>
-        (link.onclick = (e) => {
-          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-          e.preventDefault();
-          display(i);
-          dialog.showModal();
-        }),
-    );
-    dialog.querySelector<HTMLButtonElement>("#dismiss")!.onclick = () =>
-      dialog.close();
-    dialog.querySelector<HTMLButtonElement>("#previous")!.onclick = () =>
-      display(current - 1);
-    dialog.querySelector<HTMLButtonElement>("#following")!.onclick = () =>
-      display(current + 1);
-    dialog.onkeydown = (e) => {
-      if (e.key === "ArrowRight") display(current + 1);
-      if (e.key === "ArrowLeft") display(current - 1);
-    };
-    dialog.onclick = (e) => {
-      if (e.target === dialog) dialog.close();
-    };
   }
 </script>
