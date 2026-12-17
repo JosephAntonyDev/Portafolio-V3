@@ -3,13 +3,18 @@ import type { CollectionEntry } from "astro:content";
 import { ArrowUpRight } from "@lucide/astro";
 import Cover from "./Cover.astro";
 interface Props {
+  list?: boolean;
+  hidden?: boolean;
+  priority?: boolean;
   project: CollectionEntry<"projects">;
 }
-const { project } = Astro.props;
+const { project, list = false, hidden, priority } = Astro.props;
+const Title = list ? "h2" : "h3";
 const { id, data: p } = project;
 ---
 
 <article
+  hidden={hidden}
   data-item={[p.platform, ...(p.also ?? [])].join("|")}
   data-search={[
     p.name,
@@ -19,9 +24,9 @@ const { id, data: p } = project;
   ].join(" ")}
 >
   <a class="tile" href={"/proyectos/" + id + "/"}>
-    <Cover project={project} />
+    <Cover project={project} tile priority={priority} />
     <div class="tileTitle">
-      <h3>{p.name}</h3>
+      <Title>{p.name}</Title>
       <ArrowUpRight />
     </div>
     <p>{p.summary}</p>

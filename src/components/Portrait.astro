@@ -1,3 +1,7 @@
+---
+import Responsive from "./Responsive.astro";
+---
+
 <div class="portrait" aria-hidden="true">
   <div class="orb"></div>
   <svg viewBox="0 0 600 600" fill="none" class="ink">
@@ -12,12 +16,13 @@
       stroke-width="3"
     />
   </svg>
-  <img
-    width="1254"
-    height="1254"
+  <Responsive
+    width={1254}
+    height={1254}
+    sizes="(max-width:700px) 82vw, (max-width:1300px) 40vw, 620px"
     src="/img/retrato.webp"
     alt=""
-    fetchpriority="high"
+    priority
   />
   <svg
     class="marks"

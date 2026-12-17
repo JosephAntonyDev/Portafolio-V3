@@ -1,4 +1,6 @@
 ---
+import Responsive from "./Responsive.astro";
+import meta from "../generated.json";
 import type { CollectionEntry } from "astro:content";
 import {
   Maximize2,
@@ -18,8 +20,10 @@ const number = (i: number) => String(i + 1).padStart(2, "0");
 const items = p.gallery.map((url, i) => ({
   url,
   caption: p.captions?.[i] || "Captura " + number(i),
-  preview: url.replace("w_1200/", "w_720/"),
-  thumb: url.replace("w_1200/", "w_144/"),
+  preview: url,
+  thumb: meta[url as keyof typeof meta]?.prefix
+    ? meta[url as keyof typeof meta].prefix + "160.webp"
+    : url.replace("w_1200/", "w_144/"),
 }));
 const mobile = p.galleryLayout?.mobile ?? p.platform === "Móvil";
 const wide = p.galleryLayout?.wide ?? [];
@@ -51,7 +55,11 @@ const limit = mobile ? 4 : 6;
         aria-haspopup="dialog"
       >
         <div class="stage">
-          <img src={preview} loading="lazy" alt={p.name + " · " + caption} />
+          <Responsive
+            src={preview}
+            sizes="(max-width:700px) 86vw, 480px"
+            alt={p.name + " · " + caption}
+          />
         </div>
         <div class="caption">
           <b>{number(i)}</b>
@@ -301,7 +309,7 @@ const limit = mobile ? 4 : 6;
   .mobile .stage {
     height: clamp(320px, 30vw, 510px);
   }
-  .stage img {
+  .stage :global(img) {
     display: block;
     max-width: 91%;
     max-height: 88%;
@@ -310,7 +318,7 @@ const limit = mobile ? 4 : 6;
       0 14px 26px #0006,
       0 0 0 1px #0003;
   }
-  .stage img.phone {
+  .stage :global(img.phone) {
     border-radius: clamp(14px, 1.3vw, 24px);
     box-shadow:
       0 0 0 4px #121414,
@@ -572,10 +580,10 @@ const limit = mobile ? 4 : 6;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .stage img {
+    .stage :global(img) {
       transition: transform 0.28s ease;
     }
-    .shots a:is(:hover, :focus-visible) img {
+    .shots a:is(:hover, :focus-visible) :global(img) {
       transform: translateY(-3px) scale(1.025);
     }
     dialog[open],

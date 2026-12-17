@@ -1,0 +1,51 @@
+---
+import meta from "../generated.json";
+interface Props {
+  width?: number;
+  height?: number;
+  src: string;
+  class?: string;
+  sizes: string;
+  alt: string;
+  priority?: boolean;
+}
+const { src, sizes, priority = false, ...rest } = Astro.props;
+const local = meta[src as keyof typeof meta];
+const cloud = src.includes("res.cloudinary.com/") && src.includes("w_1200/");
+const paths = (ext: string) =>
+  local.widths
+    .map((w) => local.prefix + w + "." + ext + " " + w + "w")
+    .join(", ");
+const fallback = local ? local.prefix + local.widths.at(-1) + ".webp" : src;
+---
+
+<picture>
+  {local && <source type="image/avif" srcset={paths("avif")} sizes={sizes} />}
+  <img
+    {...rest}
+    src={fallback}
+    sizes={local || cloud ? sizes : undefined}
+    srcset={
+      local
+        ? paths("webp")
+        : cloud
+          ? [320, 480, 640, 960, 1200]
+              .map(
+                (w) => src.replace("w_1200/", "w_" + w + "/") + " " + w + "w",
+              )
+              .join(", ")
+          : undefined
+    }
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : undefined}
+    decoding="async"
+  />
+</picture>
+<style>
+  picture {
+    display: contents;
+  }
+  source {
+    display: none;
+  }
+</style>

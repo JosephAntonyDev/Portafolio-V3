@@ -16,6 +16,12 @@
   ],
   "github": "https://github.com/JosephAntonyDev/Landing-Page",
   "demo": "https://animtop.vercel.app/",
+  "captions": [
+    "Inicio",
+    "Ranking de anime",
+    "Estrenos destacados",
+    "Los más vistos"
+  ],
   "gallery": [
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop_itg0s5.png",
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop3_nekpon.png",

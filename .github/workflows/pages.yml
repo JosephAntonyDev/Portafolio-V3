@@ -27,6 +27,25 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
+      - name: Recuperar recursos de la versión anterior
+        uses: actions/cache/restore@v4
+        with:
+          path: page-assets
+          key: public-v1-${{ github.sha }}
+          restore-keys: public-v1-
+      - name: Conservar una generación de imágenes, estilos y scripts
+        run: |
+          mkdir -p current-assets
+          cp -R dist/media dist/_astro dist/img current-assets/
+          if test -d page-assets; then
+            cp -Rn page-assets/. dist/
+            mv page-assets previous-assets
+          fi
+          mv current-assets page-assets
+      - uses: actions/cache/save@v4
+        with:
+          path: page-assets
+          key: public-v1-${{ github.sha }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -24,5 +24,9 @@
   ],
   "github": "https://github.com/JosephAntonyDev/WireChef",
   "galleryLayout": { "mobile": true },
+  "captions": [
+    "Restaurante",
+    "Menú"
+  ],
   "gallery": ["/img/wirechef-0.webp", "/img/wirechef-1.webp"]
 }

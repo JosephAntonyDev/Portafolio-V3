@@ -24,6 +24,18 @@
     "Comunicación en tiempo real con WebSockets"
   ],
   "github": "https://github.com/JosephAntonyDev/Splitmeet-API.git",
+  "captions": [
+    "Inicio de sesión",
+    "Registro",
+    "Mis grupos",
+    "Buscar un grupo",
+    "Actividad del grupo",
+    "Lista de gastos",
+    "Agregar gasto",
+    "Detalle del gasto",
+    "Editar gasto",
+    "Eliminar gasto"
+  ],
   "gallery": [
     "/img/splitmeet-0.webp",
     "/img/splitmeet-1.webp",

@@ -1,15 +1,227 @@
 ---
 import Layout from "../components/Layout.astro";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
 ---
 
-<Layout title="Página no encontrada">
-  <div class="wrap">
-    <div class="intro">
-      <div class="label">404</div>
-      <h1>Página no encontrada</h1>
-      <a class="accent" href="/">
-        ← Volver al inicio
+<Layout
+  compactFooter
+  title="Página no encontrada"
+  description="Error 404. Vuelve al inicio o explora los proyectos de José Antonio Pinto Aguilar."
+>
+  <section class="lost">
+    <svg viewBox="0 0 720 300" aria-hidden="true" class="space">
+      <defs>
+        <linearGradient id="glass" x2=".35" y2="1">
+          <stop stop-color="#327972" />
+          <stop offset="1" stop-color="#0a2327" />
+        </linearGradient>
+        <path
+          id="four"
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M96 43H160V176H181V219H160V258H110V219H17V179ZM110 112L68 176H110Z"
+        />
+        <path
+          id="spark"
+          fill="currentColor"
+          d="M0 -13 Q1 -1 11 0 Q1 1 0 13 Q-1 1 -11 0 Q-1 -1 0 -13"
+        />
+        <g id="fin" stroke="#14252a" stroke-width="4" stroke-linejoin="round">
+          <path
+            d="M-55 4Q-106 -22 -89 -53Q-68 -53 -56 -13Q-117 -42 -109 -12Q-107 1 -67 9Q-115 1 -103 29Q-90 45 -51 22"
+            fill="#ff879c"
+          />
+          <path
+            d="M-65 0L-83 -37M-60 8L-96 -13M-61 14L-92 22"
+            stroke="#a64065"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </g>
+      </defs>
+      <g transform="translate(46 0)">
+        <use href="#four" />
+        <use href="#four" x="430" />
+      </g>
+      <g fill="none" stroke="var(--mint)">
+        <ellipse
+          cx="360"
+          cy="150"
+          rx="351"
+          ry="74"
+          transform="rotate(-13 360 150)"
+          opacity=".45"
+          stroke-dasharray="4 7"
+        />
+        <circle cx="360" cy="150" r="129" opacity=".3" />
+      </g>
+      <g fill="var(--mint)">
+        <circle cx="33" cy="230" r="6" />
+        <circle cx="654" cy="78" r="5" />
+        <circle cx="201" cy="21" r="3" />
+        <circle cx="537" cy="277" r="3" />
+        <circle cx="88" cy="120" r="3" />
+        <use href="#spark" x="103" y="63" color="#63efd1" />
+        <use href="#spark" x="488" y="32" />
+        <use href="#spark" x="251" y="266" />
+        <use href="#spark" x="648" y="235" color="#63efd1" />
+      </g>
+      <g transform="translate(360 150)">
+        <circle r="114" fill="url(#glass)" stroke="#63efd1" stroke-width="14" />
+        <circle r="102" fill="none" stroke="#a6fff0" opacity=".42" />
+        <g class="pilot">
+          <use href="#fin" />
+          <use href="#fin" transform="scale(-1 1)" />
+          <path
+            d="M-71 13C-70 -64 67 -74 72 9C78 65 -77 73 -71 13Z"
+            fill="#a2f9e3"
+            stroke="#14252a"
+            stroke-width="5"
+          />
+          <ellipse cx="-46" cy="25" rx="12" ry="6" fill="#ff92a2" />
+          <ellipse cx="46" cy="25" rx="12" ry="6" fill="#ff92a2" />
+          {[-40, 40].map((x) => (
+            <g>
+              <circle cx={x} cy="6" r="10" fill="#0a161d" />
+              <circle cx={x - 3} cy="3" r="3.6" fill="white" />
+            </g>
+          ))}
+          <path
+            d="M-9 19Q0 30 9 19"
+            fill="none"
+            stroke="#14252a"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M-15 -35l13 -6M1 -36l8 -4"
+            stroke="white"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </g>
+        <path
+          d="M-68 -55Q-52 -77 -23 -84M-11 -86L-7 -87"
+          stroke="white"
+          stroke-width="8"
+          opacity=".8"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M-110 49Q-78 116 14 117M82 -91L89 -84"
+          fill="none"
+          stroke="#ddfff8"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </g>
+    </svg>
+    <h1>
+      <span>Error 404. </span>Página no encontrada
+    </h1>
+    <p>El enlace cambió o la página ya no existe.</p>
+    <div class="routes">
+      <a class="cta" href="/">
+        <ArrowLeft size={19} />
+        Volver al inicio
+      </a>
+      <a href="/proyectos/">
+        Ver proyectos <ArrowUpRight size={20} />
       </a>
     </div>
-  </div>
+  </section>
 </Layout>
+<style>
+  :global(main:has(.lost) + footer) {
+    margin-top: 0;
+  }
+  :global(main:has(.lost)) {
+    display: grid;
+    background: radial-gradient(ellipse at 50% 36%, #143934, transparent 59%);
+  }
+  .lost {
+    position: relative;
+    text-align: center;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2rem, 5svh, 5rem) 4%;
+  }
+  .lost::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(#63efd133 1px, transparent 1.5px) center/15px
+      15px;
+    mask-image: radial-gradient(ellipse at 50% 35%, black, transparent 62%);
+  }
+  .space {
+    width: min(100%, 76svh, 790px);
+    margin-bottom: clamp(1rem, 3svh, 2.5rem);
+  }
+  .pilot {
+    transform: rotate(-9deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pilot {
+      animation: float 4s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      to {
+        transform: translateY(-6px) rotate(5deg);
+      }
+    }
+  }
+  h1 {
+    font-size: clamp(2rem, 5.7vw, 4.75rem);
+    text-wrap: balance;
+  }
+  h1 span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  p {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    margin: 16px 0 26px;
+    text-wrap: balance;
+  }
+  .routes,
+  .routes a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .routes a {
+    min-height: 50px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .routes a:last-child {
+    padding: 0 22px;
+    border: 1px solid #73948c;
+    border-radius: 99px;
+  }
+  .routes a:last-child:hover {
+    border-color: var(--mint);
+  }
+  @media (max-width: 490px) {
+    .routes {
+      flex-direction: column;
+      width: min(100%, 275px);
+    }
+    .routes a {
+      width: 100%;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 11vw, 3.3rem);
+    }
+  }
+</style>

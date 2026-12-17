@@ -3,3 +3,6 @@ dist/
 .astro/
 .env*
 *.log
+
+public/media/
+src/generated.json

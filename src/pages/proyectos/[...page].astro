@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../components/Layout.astro";
+import Archive from "../../components/Archive.astro";
+import Tile from "../../components/Tile.astro";
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  const size = 9;
+  return Array.from({ length: Math.ceil(projects.length / size) }, (_, i) => ({
+    params: { page: i ? "pagina/" + (i + 1) : undefined },
+    props: { projects, size, page: i + 1 },
+  }));
+}
+const { projects, size, page } = Astro.props;
+const suffix = page === 1 ? "" : " · Página " + page;
+---
+
+<Layout
+  pages={Math.ceil(projects.length / size)}
+  title={"Proyectos" + suffix}
+  description={
+    "Explora los proyectos web, móviles y de escritorio de José Antonio Pinto Aguilar, con capturas y tecnologías de cada aplicación." +
+    suffix
+  }
+>
+  <div class="wrap">
+    <h1 class="page">Proyectos</h1>
+    <Archive
+      size={size}
+      page={page}
+      count={projects.length}
+      base="/proyectos/"
+      categories={["Web", "Móvil", "Escritorio", "Backend"]}
+      label="Buscar proyecto o tecnología"
+    >
+      <div class="grid">
+        {projects.map((project, i) => (
+          <Tile
+            project={project}
+            list
+            hidden={Math.floor(i / size) !== page - 1}
+            priority={i === (page - 1) * size}
+          />
+        ))}
+      </div>
+    </Archive>
+  </div>
+</Layout>

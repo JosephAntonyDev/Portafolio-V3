@@ -5,14 +5,39 @@ import { ArrowUpRight, Menu, X, Download, ArrowUp } from "@lucide/astro";
 interface Props {
   title: string;
   description?: string;
-  image?: string;
+  pages?: number;
+  compactFooter?: boolean;
 }
 const {
   title,
+  compactFooter = false,
+  pages = 1,
   description = "José Antonio Pinto Aguilar. Ingeniería en Software, backend y aplicaciones desde Chiapas, México.",
-  image = "/img/retrato.webp",
 } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+const revision = process.env.GITHUB_SHA || "local";
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: url.href,
+  mainEntity: {
+    "@type": "Person",
+    name: "José Antonio Pinto Aguilar",
+    jobTitle: "Ingeniero en Software",
+    url: Astro.site?.href,
+    image: new URL("/img/retrato.webp", Astro.site).href,
+    sameAs: [
+      "https://github.com/JosephAntonyDev",
+      "https://www.linkedin.com/in/jos%C3%A9-antonio-pinto-aguilar-b884b92a2/",
+    ],
+  },
+};
+const share = new URL(
+  "/share/" +
+    (url.pathname.split("/").filter(Boolean).join("-") || "inicio") +
+    ".jpg",
+  Astro.site,
+);
 const links = [
   ["/", "Inicio"],
   ["/proyectos/", "Proyectos"],
@@ -26,6 +51,27 @@ const links = [
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="release" content={revision} />
+    {url.pathname === "/sobre-mi/" && (
+      <script type="application/ld+json" set:html={JSON.stringify(profile)} />
+    )}
+
+    {["/proyectos/", "/certificaciones/"].includes(url.pathname) && <script
+      is:inline
+      data-pages={pages}
+    >
+      const legacyURL = new URL(location.href);
+      const legacyPage = Number(legacyURL.searchParams.get("pagina"));
+      if (
+        Number.isSafeInteger(legacyPage) &&
+        legacyPage > 1 &&
+        legacyPage <= Number(document.currentScript.dataset.pages)
+      ) {
+        legacyURL.pathname += "pagina/" + legacyPage + "/";
+        legacyURL.searchParams.delete("pagina");
+        location.replace(legacyURL);
+      }
+    </script>}
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title} · José Antonio Pinto Aguilar</title>
     <link rel="canonical" href={url} />
@@ -35,7 +81,15 @@ const links = [
     <meta property="og:title" content={title + " · José Antonio"} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={title + " · José Antonio Pinto Aguilar"}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={share} />
     <meta property="og:type" content="website" />
   </head>
   <body id="top">
@@ -83,7 +137,7 @@ const links = [
     </main>
     <footer>
       <div class="wrap">
-        {url.pathname != "/contacto/" && (
+        {!compactFooter && url.pathname != "/contacto/" && (
           <div class="outro">
             <a href="/contacto/">
               Hablemos <ArrowUpRight />
@@ -103,6 +157,34 @@ const links = [
       </div>
     </footer>
     <script>
+      // Validate only cached navigations. Never interrupt an active search.
+      window.addEventListener("pageshow", async (event) => {
+        const nav = performance.getEntriesByType("navigation")[0] as
+          PerformanceNavigationTiming | undefined;
+        if (!event.persisted && nav?.transferSize !== 0) return;
+        const current = document.querySelector<HTMLMetaElement>(
+          'meta[name="release"]',
+        )?.content;
+        if (!current || current === "local") return;
+        const start = location.href;
+        try {
+          const response = await fetch("/release.json", { cache: "no-cache" });
+          if (!response.ok) return;
+          const { revision } = await response.json();
+          const url = new URL(start);
+          if (
+            !/^[a-f0-9]{40}$/.test(revision) ||
+            current === revision ||
+            url.searchParams.get("v") === revision ||
+            location.href !== start
+          )
+            return;
+          url.searchParams.set("v", revision);
+          location.replace(url);
+        } catch {
+          /* Keep the cached page usable offline. */
+        }
+      });
       const btn = document.querySelector<HTMLButtonElement>("#toggle")!;
       const menu = document.querySelector("nav")!;
       function toggle(open: boolean) {

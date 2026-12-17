@@ -16,7 +16,7 @@ const job = jobs.find((j) => j.slug === project.id);
 const { data: p } = project;
 ---
 
-<Layout title={p.name} description={p.summary} image={p.cover}>
+<Layout title={p.name} description={p.summary}>
   <div class="wrap">
     <a class="back" id="back" href="/proyectos/">
       ← Todos los proyectos
@@ -78,7 +78,10 @@ const { data: p } = project;
   const back = document.querySelector<HTMLAnchorElement>("#back")!;
   if (document.referrer) {
     const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === "/proyectos/")
+    if (
+      from.origin === location.origin &&
+      /^\/proyectos\/(pagina\/\d+\/)?$/.test(from.pathname)
+    )
       back.href = from.href;
   }
 </script>

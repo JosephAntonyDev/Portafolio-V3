@@ -27,6 +27,21 @@
   ],
   "github": "https://github.com/AnabelenScript/Geova_Frontend",
   "demo": "https://geova-frontend-two.vercel.app/",
+  "captions": [
+    "Inicio de sesión",
+    "Actividad semanal",
+    "Proyectos y video",
+    "Panel de proyectos",
+    "Edificio residencial",
+    "Ubicación en el mapa",
+    "Lecturas de sensores",
+    "Indicadores",
+    "Historial de mediciones",
+    "Video del proyecto",
+    "Panel de control",
+    "Crear proyecto",
+    "Perfil"
+  ],
   "gallery": [
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779014412/Geova_bmiwj1.jpg",
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215048/Geova_2_jhkyfw.png",

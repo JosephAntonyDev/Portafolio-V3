@@ -1,0 +1,54 @@
+---
+import Layout from "../../components/Layout.astro";
+import Archive from "../../components/Archive.astro";
+import certs from "../../certificados.json";
+const categories: Record<string, string> = {
+  cloud: "Cloud",
+  redes: "Redes",
+  desarrollo: "Desarrollo",
+  profesional: "Profesional",
+};
+export function getStaticPaths() {
+  const size = 10;
+  return Array.from({ length: Math.ceil(certs.length / size) }, (_, i) => ({
+    params: { page: i ? "pagina/" + (i + 1) : undefined },
+    props: { size, page: i + 1 },
+  }));
+}
+const { size, page } = Astro.props;
+const suffix = page === 1 ? "" : " · Página " + page;
+---
+
+<Layout
+  pages={Math.ceil(certs.length / size)}
+  title={"Certificaciones" + suffix}
+  description={
+    "Consulta las certificaciones de José Antonio Pinto Aguilar en nube, redes y desarrollo, con enlaces a cada credencial." +
+    suffix
+  }
+>
+  <div class="wrap">
+    <h1 class="page">Certificaciones</h1>
+    <Archive
+      size={size}
+      page={page}
+      count={certs.length}
+      base="/certificaciones/"
+      categories={Object.values(categories)}
+      label="Buscar certificado o institución"
+    >
+      {certs.map((c, i) => (
+        <a
+          class="row"
+          hidden={Math.floor(i / size) !== page - 1}
+          data-item={categories[c.categoria]}
+          href={c.link}
+        >
+          <span>{c.issuer}</span>
+          <strong>{c.titulo}</strong>
+          <span>{c.fecha} ↗</span>
+        </a>
+      ))}
+    </Archive>
+  </div>
+</Layout>

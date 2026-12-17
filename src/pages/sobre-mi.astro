@@ -1,10 +1,14 @@
 ---
 import Layout from "../components/Layout.astro";
 
+import Responsive from "../components/Responsive.astro";
 import Jobs from "../components/Jobs.astro";
 ---
 
-<Layout title="Sobre mí">
+<Layout
+  title="Sobre mí"
+  description="Conoce a José Antonio Pinto Aguilar, Ingeniero en Software de Chiapas y cofundador de Axolotl Software Dev. Formación, trayectoria y currículum."
+>
   <div class="wrap">
     <div class="bio">
       <div>
@@ -32,11 +36,13 @@ import Jobs from "../components/Jobs.astro";
           <a href="/certificaciones/">Certificaciones →</a>
         </div>
       </div>
-      <img
+      <Responsive
+        priority
+        sizes="(max-width:700px) 92vw, (max-width:1500px) 41vw, 660px"
         class="studio"
         src="/img/estudio.webp"
-        width="1448"
-        height="1086"
+        width={1448}
+        height={1086}
         alt="Ilustración de José Antonio programando al atardecer"
       />
     </div>

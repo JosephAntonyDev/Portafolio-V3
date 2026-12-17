@@ -18,7 +18,8 @@ import {
   siRust,
 } from "simple-icons";
 import { getCollection } from "astro:content";
-const picks = (await getCollection("projects"))
+const projects = await getCollection("projects");
+const picks = projects
   .filter((p) => p.data.highlight != null)
   .sort((a, b) => a.data.highlight! - b.data.highlight!);
 ---
@@ -88,7 +89,7 @@ const picks = (await getCollection("projects"))
         Proyectos <em>destacados</em>
       </h2>
       <a href="/proyectos/">
-        Ver todos <ArrowRight size={19} />
+        Ver los {projects.length} proyectos <ArrowRight size={19} />
       </a>
     </div>
     <div class="grid">

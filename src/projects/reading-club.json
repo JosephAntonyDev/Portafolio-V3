@@ -16,6 +16,16 @@
   ],
   "github": "https://github.com/JosephAntonyDev/Reading-Club",
   "demo": "https://reading-club-gold.vercel.app/",
+  "captions": [
+    "Inicio",
+    "Libros destacados",
+    "Categorías",
+    "Explorar libros",
+    "Clubes de lectura",
+    "Ficha del libro",
+    "Detalle del club",
+    "Comunidad del club"
+  ],
   "gallery": [
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779259382/Reading_1_xxxlo2.png",
     "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779259690/Reading_2_inob30.png",

@@ -1,14 +1,27 @@
 ---
+import { ChevronLeft, ChevronRight } from "@lucide/astro";
 interface Props {
   categories: string[];
   label: string;
   size: number;
+  count: number;
+  page: number;
+  base: string;
 }
-const { categories, label, size } = Astro.props;
+const { categories, label, size, count, page, base } = Astro.props;
+const total = Math.ceil(count / size);
+const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
 ---
 
-<div id="archive" data-size={size}>
-  <div class="tools" hidden>
+<div id="archive" data-base={base} data-size={size} data-page={page}>
+  <noscript>
+    <style>
+      .tools {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+  <div class="tools">
     <div class="filters" role="group" aria-label="Filtrar por categoría">
       {["Todos", ...categories].map((c, i) => (
         <button aria-pressed={i === 0} data-category={i ? c : ""}>
@@ -23,17 +36,50 @@ const { categories, label, size } = Astro.props;
       maxlength="90"
     />
   </div>
-  <p id="results" role="status"></p>
+  <p id="results" role="status" aria-atomic="true">
+    {count} resultados · Página {page} de {total}
+  </p>
   <slot />
-  <div class="pager" hidden>
-    <button id="prev">← Anterior</button>
-    <span></span>
-    <button id="next">Siguiente →</button>
+  <div
+    role="navigation"
+    aria-label="Paginación"
+    class="pager"
+    hidden={total <= 1}
+  >
+    <a
+      id="prev"
+      aria-label="Página anterior"
+      href={page > 1 ? href(page - 1) : undefined}
+      aria-disabled={page === 1}
+    >
+      <ChevronLeft size={18} />
+      <span>Anterior</span>
+    </a>
+    {Array.from({ length: total }, (_, i) => (
+      <a
+        data-n={i + 1}
+        aria-label={"Página " + (i + 1)}
+        aria-current={i + 1 === page ? "page" : undefined}
+        href={href(i + 1)}
+      >
+        {i + 1}
+      </a>
+    ))}
+    <a
+      id="next"
+      aria-label="Página siguiente"
+      href={page < total ? href(page + 1) : undefined}
+      aria-disabled={page === total}
+    >
+      <span>Siguiente</span>
+      <ChevronRight size={18} />
+    </a>
   </div>
 </div>
 <script>
   const archive = document.querySelector<HTMLElement>("#archive")!;
-  const size = Number(archive.dataset.size);
+  const size = Number(archive.dataset.size),
+    base = archive.dataset.base!;
   const items = Array.from(
     archive.querySelectorAll<HTMLElement>("[data-item]"),
   );
@@ -42,14 +88,22 @@ const { categories, label, size } = Astro.props;
   );
   const query = archive.querySelector("input")!;
   const pager = archive.querySelector<HTMLElement>(".pager")!;
-  const prev = pager.querySelector<HTMLButtonElement>("#prev")!;
-  const next = pager.querySelector<HTMLButtonElement>("#next")!;
+  const links = Array.from(pager.querySelectorAll<HTMLAnchorElement>("a"));
   const status = archive.querySelector<HTMLElement>("#results")!;
   const normalize = (s: string) =>
     s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   let category = "",
     page = 1;
-  function render() {
+  function urlFor(n: number) {
+    const url = new URL(
+      n === 1 ? base : base + "pagina/" + n + "/",
+      location.origin,
+    );
+    if (category) url.searchParams.set("tipo", category);
+    if (query.value) url.searchParams.set("q", query.value);
+    return url;
+  }
+  function render(target: number) {
     const term = normalize(query.value.trim());
     const matches = items.filter(
       (el) =>
@@ -57,28 +111,39 @@ const { categories, label, size } = Astro.props;
         normalize(el.dataset.search || el.textContent || "").includes(term),
     );
     const total = Math.ceil(matches.length / size);
-    page = Math.max(1, Math.min(page, total));
+    page = Math.max(1, Math.min(target, total));
     const visible = new Set(matches.slice((page - 1) * size, page * size));
     items.forEach((el) => (el.hidden = !visible.has(el)));
-    filters.forEach((el) =>
-      el.setAttribute("aria-pressed", String(category === el.dataset.category)),
+    filters.forEach((b) =>
+      b.setAttribute("aria-pressed", String(category === b.dataset.category)),
     );
     pager.hidden = total < 2;
-    prev.disabled = page === 1;
-    next.disabled = page >= total;
-    pager.querySelector("span")!.textContent = page + " / " + total;
+    links.forEach((a) => {
+      const n = Number(a.dataset.n) || (a.id === "prev" ? page - 1 : page + 1);
+      a.hidden = !!a.dataset.n && n > total;
+      if (n < 1 || n > total) {
+        a.removeAttribute("href");
+        a.setAttribute("aria-disabled", "true");
+      } else {
+        a.href = urlFor(n).href;
+        a.removeAttribute("aria-disabled");
+      }
+      if (n === page) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
     status.textContent = matches.length
-      ? matches.length + (matches.length === 1 ? " resultado" : " resultados")
+      ? matches.length +
+        (matches.length === 1 ? " resultado" : " resultados") +
+        " · Página " +
+        page +
+        " de " +
+        total
       : "Sin resultados. Prueba otra búsqueda o cambia el filtro.";
   }
-  function update(target = 1, replace = false) {
-    page = target;
-    render();
-    const url = new URL(location.pathname, location.origin);
-    if (category) url.searchParams.set("tipo", category);
-    if (query.value) url.searchParams.set("q", query.value);
-    if (page > 1) url.searchParams.set("pagina", String(page));
-    if (location.href !== url.href)
+  function update(replace = false) {
+    render(1);
+    const url = urlFor(1);
+    if (url.href !== location.href)
       history[replace ? "replaceState" : "pushState"]({}, "", url);
   }
   function restore() {
@@ -86,30 +151,21 @@ const { categories, label, size } = Astro.props;
     category =
       filters.find((b) => b.dataset.category === params.get("tipo"))?.dataset
         .category || "";
-    query.value = params.get("q") || "";
-    page = parseInt(params.get("pagina") || "1", 10) || 1;
-    render();
+    query.value = (params.get("q") || "").slice(0, 90);
+    const legacy = params.get("pagina");
+    const target =
+      Number(legacy || location.pathname.match(/\/pagina\/(\d+)/)?.[1]) || 1;
+    render(Math.floor(target));
+    if (legacy || target !== page) history.replaceState({}, "", urlFor(page));
   }
   filters.forEach(
     (b) =>
       (b.onclick = () => {
-        category = b.dataset.category!;
+        category = b.dataset.category || "";
         update();
       }),
   );
-  query.oninput = () => update(1, true);
-  function turn(by: number) {
-    update(page + by);
-    archive
-      .querySelector<HTMLAnchorElement>(
-        "[data-item]:not([hidden]) a, a[data-item]:not([hidden])",
-      )
-      ?.focus({ preventScroll: true });
-    archive.scrollIntoView();
-  }
-  prev.onclick = () => turn(-1);
-  next.onclick = () => turn(1);
+  query.oninput = () => update(true);
   window.addEventListener("popstate", restore);
-  archive.querySelector<HTMLElement>(".tools")!.hidden = false;
   restore();
 </script>

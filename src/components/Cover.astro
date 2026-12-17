@@ -1,12 +1,15 @@
 ---
+import Responsive from "./Responsive.astro";
 import type { CollectionEntry } from "astro:content";
 interface Props {
   project: CollectionEntry<"projects">;
   priority?: boolean;
+  tile?: boolean;
 }
 const {
   project: { data: p, id },
   priority = false,
+  tile = false,
 } = Astro.props;
 const secondary = p.gallery.find((url) => url !== p.cover);
 const phone =
@@ -14,32 +17,37 @@ const phone =
   !p.also?.includes("Web") &&
   (p.platform === "Móvil" || id === "wirechef");
 const loading = priority ? "eager" : "lazy";
+const sizes = tile
+  ? "(max-width:700px) 84vw, (max-width:1050px) 41vw, (max-width:1620px) 26vw, 420px"
+  : "(max-width:900px) 85vw, (max-width:1620px) 39vw, 600px";
+const small = "(max-width:700px) 32vw, (max-width:1050px) 20vw, 185px";
 ---
 
 <div class:list={["art", id, { phone }]} style={{ "--tint": p.color }}>
-  {phone && <img class="rear" src={secondary} alt="" loading={loading} />}
+  {phone && <Responsive class="rear" src={secondary!} alt="" sizes={small} />}
   {id === "trazal" && (
     <img class="symbol" src="/img/linde.svg" alt="" loading={loading} />
   )}
-  <img
+  <Responsive
+    priority={priority}
+    sizes={phone ? small : sizes}
     class="screen"
     src={p.cover}
     alt={"Vista de " + p.name}
-    loading={loading}
   />
   {id === "frimeet" &&
     p.gallery
       .slice(1)
       .map((src, i) => (
-        <img
-          class:list={["device", { front: i === 1 }]}
+        <Responsive
+          sizes="(max-width:700px) 22vw, 144px"
+          class={i === 1 ? "device front" : "device"}
           src={src}
           alt={i ? "Recompensas de Frimeet" : "Mapa de Frimeet"}
-          loading={loading}
         />
       ))}
 </div>
-<style>
+<style is:global>
   .art.frimeet {
     background: linear-gradient(135deg, #291429, #111 40%, #b23945);
   }

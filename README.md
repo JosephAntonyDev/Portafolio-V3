@@ -22,7 +22,9 @@ Duplica un JSON de src/projects y usa un nombre corto en minúsculas con guiones
 - gallery admite imágenes locales o de Cloudinary. Revisa los datos visibles antes de publicar capturas.
 - Las certificaciones viven en src/certificados.json y el currículum en public/cv.pdf.
 
-El catálogo utiliza nueve entradas por página y las certificaciones diez. Las consultas tipo, q y pagina conservan el estado. Sin JavaScript se muestran todos los registros.
+El catálogo utiliza nueve entradas por página y las certificaciones diez. Las rutas /pagina/2/ y siguientes se generan en Astro. Los filtros tipo y q se conservan en la URL y las consultas antiguas ?pagina=2 redirigen a la ruta propia. Sin JavaScript se navega mediante los enlaces numéricos.
+
+Los scripts de npm generan AVIF y WebP en public/media antes de comprobar, servir o compilar. Los originales de public/img siguen disponibles en el visor. El paso postbuild genera las tarjetas sociales y release.json. Las navegaciones desde caché comparan la revisión en GitHub Pages. El flujo conserva los recursos del build anterior si la caché de Actions está disponible.
 
 ## Publicación
 
