@@ -1,0 +1,39 @@
+{
+  "name": "SplitMeet",
+  "order": 9,
+  "platform": "Móvil",
+  "cover": "/img/splitmeet.webp",
+  "color": "#77998e",
+  "summary": "App nativa Android con Kotlin, Jetpack Compose y arquitectura MVVM. Inyección de dependencias con Hilt.",
+  "description": "Aplicación móvil nativa Android desarrollada desde cero con Kotlin y Jetpack Compose. Diseñada bajo arquitectura MVVM, aplicando principios SOLID y patrones de diseño (Factory, Repository). Integra inyección de dependencias con Hilt, manejo de estados reactivos con MutableStateFlow y consumo de APIs en tiempo real mediante Retrofit, OkHttpClient y WebSockets.",
+  "tech": [
+    "Kotlin",
+    "Jetpack Compose",
+    "MVVM",
+    "Dagger Hilt",
+    "Retrofit",
+    "WebSockets",
+    "Gradle",
+    "OkHttpClient"
+  ],
+  "features": [
+    "Arquitectura MVVM con principios SOLID",
+    "Inyección de dependencias con Dagger Hilt",
+    "Estados reactivos con MutableStateFlow",
+    "Consumo de APIs con Retrofit y OkHttpClient",
+    "Comunicación en tiempo real con WebSockets"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Splitmeet-API.git",
+  "gallery": [
+    "/img/splitmeet-0.webp",
+    "/img/splitmeet-1.webp",
+    "/img/splitmeet-2.webp",
+    "/img/splitmeet-3.webp",
+    "/img/splitmeet-4.webp",
+    "/img/splitmeet-5.webp",
+    "/img/splitmeet-6.webp",
+    "/img/splitmeet-7.webp",
+    "/img/splitmeet-8.webp",
+    "/img/splitmeet-9.webp"
+  ]
+}

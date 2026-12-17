@@ -1,0 +1,115 @@
+---
+interface Props {
+  categories: string[];
+  label: string;
+  size: number;
+}
+const { categories, label, size } = Astro.props;
+---
+
+<div id="archive" data-size={size}>
+  <div class="tools" hidden>
+    <div class="filters" role="group" aria-label="Filtrar por categoría">
+      {["Todos", ...categories].map((c, i) => (
+        <button aria-pressed={i === 0} data-category={i ? c : ""}>
+          {c}
+        </button>
+      ))}
+    </div>
+    <input
+      type="search"
+      placeholder={label}
+      aria-label={label}
+      maxlength="90"
+    />
+  </div>
+  <p id="results" role="status"></p>
+  <slot />
+  <div class="pager" hidden>
+    <button id="prev">← Anterior</button>
+    <span></span>
+    <button id="next">Siguiente →</button>
+  </div>
+</div>
+<script>
+  const archive = document.querySelector<HTMLElement>("#archive")!;
+  const size = Number(archive.dataset.size);
+  const items = Array.from(
+    archive.querySelectorAll<HTMLElement>("[data-item]"),
+  );
+  const filters = Array.from(
+    archive.querySelectorAll<HTMLButtonElement>("[data-category]"),
+  );
+  const query = archive.querySelector("input")!;
+  const pager = archive.querySelector<HTMLElement>(".pager")!;
+  const prev = pager.querySelector<HTMLButtonElement>("#prev")!;
+  const next = pager.querySelector<HTMLButtonElement>("#next")!;
+  const status = archive.querySelector<HTMLElement>("#results")!;
+  const normalize = (s: string) =>
+    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  let category = "",
+    page = 1;
+  function render() {
+    const term = normalize(query.value.trim());
+    const matches = items.filter(
+      (el) =>
+        (!category || el.dataset.item?.split("|").includes(category)) &&
+        normalize(el.dataset.search || el.textContent || "").includes(term),
+    );
+    const total = Math.ceil(matches.length / size);
+    page = Math.max(1, Math.min(page, total));
+    const visible = new Set(matches.slice((page - 1) * size, page * size));
+    items.forEach((el) => (el.hidden = !visible.has(el)));
+    filters.forEach((el) =>
+      el.setAttribute("aria-pressed", String(category === el.dataset.category)),
+    );
+    pager.hidden = total < 2;
+    prev.disabled = page === 1;
+    next.disabled = page >= total;
+    pager.querySelector("span")!.textContent = page + " / " + total;
+    status.textContent = matches.length
+      ? matches.length + (matches.length === 1 ? " resultado" : " resultados")
+      : "Sin resultados. Prueba otra búsqueda o cambia el filtro.";
+  }
+  function update(target = 1, replace = false) {
+    page = target;
+    render();
+    const url = new URL(location.pathname, location.origin);
+    if (category) url.searchParams.set("tipo", category);
+    if (query.value) url.searchParams.set("q", query.value);
+    if (page > 1) url.searchParams.set("pagina", String(page));
+    if (location.href !== url.href)
+      history[replace ? "replaceState" : "pushState"]({}, "", url);
+  }
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    category =
+      filters.find((b) => b.dataset.category === params.get("tipo"))?.dataset
+        .category || "";
+    query.value = params.get("q") || "";
+    page = parseInt(params.get("pagina") || "1", 10) || 1;
+    render();
+  }
+  filters.forEach(
+    (b) =>
+      (b.onclick = () => {
+        category = b.dataset.category!;
+        update();
+      }),
+  );
+  query.oninput = () => update(1, true);
+  function turn(by: number) {
+    update(page + by);
+    archive
+      .querySelector<HTMLAnchorElement>(
+        "[data-item]:not([hidden]) a, a[data-item]:not([hidden])",
+      )
+      ?.focus({ preventScroll: true });
+    archive.scrollIntoView();
+  }
+  prev.onclick = () => turn(-1);
+  next.onclick = () => turn(1);
+  window.addEventListener("popstate", restore);
+  archive.querySelector<HTMLElement>(".tools")!.hidden = false;
+  restore();
+</script>

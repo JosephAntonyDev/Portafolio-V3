@@ -1,0 +1,57 @@
+{
+  "name": "Frimeet",
+  "order": -10,
+  "platform": "Móvil",
+  "also": ["Web"],
+  "cover": "/img/frimeet.webp",
+  "color": "#111111",
+  "summary": "App móvil y sitio web para descubrir lugares y organizar planes con amigos.",
+  "description": "En 2024 desarrollamos una primera versión web para recomendar lugares. En mayo de 2026 retomamos Frimeet con una refactorización completa. La app permite explorar la ciudad en el mapa, compartir planes y coordinar salidas en grupo.",
+  "tech": [
+    "Flutter",
+    "Go",
+    "Dart",
+    "Riverpod",
+    "Google Maps",
+    "PostgreSQL",
+    "Firebase",
+    "React",
+    "TypeScript",
+    "Vite"
+  ],
+  "stages": [
+    {
+      "period": "Sep – Dic 2024",
+      "title": "Primera versión web",
+      "description": "Diseñé las bases de datos y las conecté a las API de recomendaciones con SQLAlchemy y Mongoose.",
+      "tech": [
+        "Node.js",
+        "MongoDB",
+        "PostgreSQL",
+        "Python",
+        "Express",
+        "SQLAlchemy",
+        "Mongoose",
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "period": "May 2026 – Actualidad",
+      "title": "Refactorización integral",
+      "description": "La nueva versión reúne una app en Flutter, una API en Go y una landing en React y TypeScript."
+    }
+  ],
+  "features": [
+    "Exploración de lugares en el mapa",
+    "Creación de planes y rutas en grupo",
+    "Recompensas por participación"
+  ],
+  "demo": "https://frimeet.app/",
+  "demoLabel": "Visitar la landing",
+  "gallery": [
+    "/img/frimeet.webp",
+    "/img/frimeet-mapa.webp",
+    "/img/frimeet-puntos.webp"
+  ]
+}

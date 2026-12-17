@@ -1,0 +1,19 @@
+{
+  "name": "Videojuego 2D Educativo",
+  "order": 7,
+  "platform": "Escritorio",
+  "cover": "/img/juego-2d.webp",
+  "color": "#c0c9a7",
+  "summary": "Juego educativo sobre formación del cuerpo humano para el Museo Chiapas de Ciencia y Tecnología.",
+  "description": "Juego educativo desarrollado para el Museo Chiapas de Ciencia y Tecnología. Enseña la formación del cuerpo humano de manera interactiva y divertida, diseñado especialmente para niños y jóvenes visitantes del museo.",
+  "tech": ["Pygame", "Python", "2D Graphics", "Game Design", "UI/UX", "Figma"],
+  "features": [
+    "Mecánicas de juego intuitivas",
+    "Contenido educativo validado",
+    "Múltiples niveles de dificultad",
+    "Gráficos 2D optimizados",
+    "Sistema de logros y progreso"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Human_formation-Game",
+  "gallery": []
+}

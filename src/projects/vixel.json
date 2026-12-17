@@ -1,0 +1,28 @@
+{
+  "name": "Vixel",
+  "order": 1,
+  "platform": "Web",
+  "cover": "/img/vixel.webp",
+  "color": "#655481",
+  "summary": "Torneos y juegos en la red Vara. Primer lugar nacional y segundo internacional.",
+  "description": "En Vixel, los jugadores pueden competir en torneos, transmitir partidas y recibir recompensas en su billetera. Los contratos inteligentes gestionan los torneos en la red Vara. El proyecto ganó el Hackathon Nacional Chiapas y obtuvo el segundo lugar en el MegaHackathon for Vara CDMX.",
+  "tech": [
+    "Rust",
+    "React",
+    "Vara Network",
+    "Node.js",
+    "WebSockets",
+    "TypeScript",
+    "Web3"
+  ],
+  "features": [
+    "Sistema de torneos con smart contracts",
+    "Streaming en vivo integrado",
+    "Wallet de criptomonedas nativa",
+    "Sistema de recompensas tokenizado",
+    "Matchmaking inteligente para jugadores"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Vixel-Torn",
+  "demo": "https://vixel-eight.vercel.app/",
+  "gallery": []
+}

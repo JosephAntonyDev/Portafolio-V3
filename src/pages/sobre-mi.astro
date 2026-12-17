@@ -1,0 +1,51 @@
+---
+import Layout from "../components/Layout.astro";
+
+import Jobs from "../components/Jobs.astro";
+---
+
+<Layout title="Sobre mí">
+  <div class="wrap">
+    <div class="bio">
+      <div>
+        <div class="eyebrow">Sobre mí</div>
+        <h1>
+          José Antonio
+          <br />
+          <em>Pinto Aguilar</em>
+        </h1>
+        <p>
+          Soy ingeniero de software en Chiapas, México. Trabajo en Melius
+          Services y estoy fundando Axolotl Software Dev con otros tres
+          ingenieros.
+        </p>
+        <p class="info">
+          Me formé en la Universidad Politécnica de Chiapas. Me interesan
+          especialmente los sistemas que deben seguir funcionando sin conexión,
+          desde la limpieza de habitaciones en DeskIA hasta las sesiones de
+          inglés en Lextli.
+        </p>
+        <div class="links">
+          <a class="cta" href="/cv.pdf">
+            Ver CV ↗
+          </a>
+          <a href="/certificaciones/">Certificaciones →</a>
+        </div>
+      </div>
+      <img
+        class="studio"
+        src="/img/estudio.webp"
+        width="1448"
+        height="1086"
+        alt="Ilustración de José Antonio programando al atardecer"
+      />
+    </div>
+    <div class="block">
+      <div class="sectionTop">
+        <h2>Experiencia</h2>
+        <a href="/experiencia/">Ver toda →</a>
+      </div>
+      <Jobs limit={3} />
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,27 @@
+{
+  "name": "TodoSuper",
+  "order": 11,
+  "platform": "Móvil",
+  "cover": "/img/todosuper.webp",
+  "color": "#95b5cc",
+  "summary": "App Android nativa de gestión de tareas con Kotlin, Jetpack Compose y Clean Architecture consumiendo Todoist API.",
+  "description": "Aplicación Android nativa de gestión de tareas desarrollada con Kotlin y Jetpack Compose. Implementa Clean Architecture y patrón MVVM, integrando la API REST de Todoist para sincronización de tareas. Proyecto académico para Programación Móvil I enfocado en poner en práctica arquitecturas y buenas prácticas de desarrollo móvil.",
+  "tech": [
+    "Kotlin",
+    "Jetpack Compose",
+    "MVVM",
+    "Clean Architecture",
+    "Todoist API",
+    "Retrofit",
+    "Gradle"
+  ],
+  "features": [
+    "Clean Architecture con separación de capas",
+    "Patrón MVVM con estados reactivos",
+    "Integración con Todoist REST API",
+    "Gestión completa de tareas (CRUD)",
+    "Interfaz moderna con Jetpack Compose"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Todo-Super-Android",
+  "gallery": ["/img/todosuper-0.webp"]
+}

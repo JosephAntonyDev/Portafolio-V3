@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowUpRight } from "@lucide/astro";
+import Cover from "./Cover.astro";
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+const { id, data: p } = project;
+---
+
+<article
+  data-item={[p.platform, ...(p.also ?? [])].join("|")}
+  data-search={[
+    p.name,
+    p.summary,
+    ...p.tech,
+    ...(p.stages ?? []).flatMap((s) => s.tech ?? []),
+  ].join(" ")}
+>
+  <a class="tile" href={"/proyectos/" + id + "/"}>
+    <Cover project={project} />
+    <div class="tileTitle">
+      <h3>{p.name}</h3>
+      <ArrowUpRight />
+    </div>
+    <p>{p.summary}</p>
+    <small>
+      {[
+        [p.platform, ...(p.also ?? [])].join(" + "),
+        ...(p.tech.length ? p.tech.slice(0, 2) : [p.period]),
+      ].join(" · ")}
+    </small>
+  </a>
+</article>

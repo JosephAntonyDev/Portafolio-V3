@@ -1,0 +1,27 @@
+{
+  "name": "WireChef API",
+  "order": 10,
+  "platform": "Backend",
+  "cover": "/img/wirechef.webp",
+  "color": "#b79076",
+  "summary": "Backend en Go para gestión de restaurante con WebSockets en tiempo real e inyección de dependencias con Google Wire.",
+  "description": "Backend robusto para gestión de usuarios, productos y órdenes en restaurante, con notificaciones en tiempo real por WebSocket y composición de dependencias con Google Wire. Arquitectura organizada por features (user, product, order) con capas domain, app, infra. Incluye endpoints REST completos para CRUD de usuarios, productos y órdenes, filtros avanzados y comunicación bidireccional con roles chef/waiter vía WebSocket.",
+  "tech": [
+    "Go",
+    "Gin",
+    "PostgreSQL",
+    "Gorilla WebSocket",
+    "Google Wire",
+    "REST API",
+    "Docker"
+  ],
+  "features": [
+    "Arquitectura por features con capas domain/app/infra",
+    "Inyección de dependencias con Google Wire",
+    "WebSocket en tiempo real para chef y waiter",
+    "CRUD completo de usuarios, productos y órdenes",
+    "Filtros avanzados por categoría, estado y mesa"
+  ],
+  "github": "https://github.com/JosephAntonyDev/WireChef",
+  "gallery": ["/img/wirechef-0.webp", "/img/wirechef-1.webp"]
+}

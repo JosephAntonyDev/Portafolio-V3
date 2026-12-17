@@ -1,0 +1,20 @@
+{
+  "name": "Trazal",
+  "platform": "Escritorio",
+  "order": -3,
+  "highlight": 3,
+  "cover": "/img/trazal.svg",
+  "color": "#f6d552",
+  "summary": "Presupuestos, programación y control de gastos de obra en Windows.",
+  "description": "Vista previa de una aplicación de escritorio para presupuestar obra civil. El programa de trabajo se fija cuando las cantidades distribuidas coinciden con las contratadas. Los gastos se registran aparte para no alterar el presupuesto base.",
+  "features": [
+    "Interfaz nativa en WPF con almacenamiento local en SQLite",
+    "Programación por concepto y validación de cantidades",
+    "Gastos por fecha y categoría con subtotales e IVA"
+  ],
+  "tech": ["C#", "WPF", ".NET Framework", "SQLite", "TypeScript"],
+  "demo": "https://trazal-mockup.vercel.app/",
+  "demoLabel": "Explorar prototipo",
+  "period": "Oct 2026 – Actualidad",
+  "gallery": ["/img/trazal-web.jpg"]
+}

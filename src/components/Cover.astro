@@ -1,0 +1,66 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  project: CollectionEntry<"projects">;
+  priority?: boolean;
+}
+const {
+  project: { data: p, id },
+  priority = false,
+} = Astro.props;
+const secondary = p.gallery.find((url) => url !== p.cover);
+const phone =
+  !!secondary &&
+  !p.also?.includes("Web") &&
+  (p.platform === "Móvil" || id === "wirechef");
+const loading = priority ? "eager" : "lazy";
+---
+
+<div class:list={["art", id, { phone }]} style={{ "--tint": p.color }}>
+  {phone && <img class="rear" src={secondary} alt="" loading={loading} />}
+  {id === "trazal" && (
+    <img class="symbol" src="/img/linde.svg" alt="" loading={loading} />
+  )}
+  <img
+    class="screen"
+    src={p.cover}
+    alt={"Vista de " + p.name}
+    loading={loading}
+  />
+  {id === "frimeet" &&
+    p.gallery
+      .slice(1)
+      .map((src, i) => (
+        <img
+          class:list={["device", { front: i === 1 }]}
+          src={src}
+          alt={i ? "Recompensas de Frimeet" : "Mapa de Frimeet"}
+          loading={loading}
+        />
+      ))}
+</div>
+<style>
+  .art.frimeet {
+    background: linear-gradient(135deg, #291429, #111 40%, #b23945);
+  }
+  .art.frimeet img.screen {
+    width: 87%;
+    top: 45%;
+    left: 46%;
+    transform: translate(-50%, -50%) perspective(900px) rotateY(9deg);
+  }
+  .art.frimeet img.device {
+    height: 68%;
+    width: auto;
+    top: 29%;
+    left: 59%;
+    transform: rotate(-9deg);
+    box-shadow: none;
+    filter: drop-shadow(0 8px 9px #0007);
+  }
+  .art.frimeet img.front {
+    left: 74%;
+    top: 23%;
+    transform: rotate(8deg);
+  }
+</style>

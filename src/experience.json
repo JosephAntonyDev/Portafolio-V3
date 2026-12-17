@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "deskia",
+    "company": "Melius Services",
+    "role": "Desarrollo de software",
+    "date": "1 jul 2026 – Actualidad",
+    "work": "Trabajo en software para hoteles y spas. En DeskIA desarrollé módulos para la operación hotelera y en Zénit (Spa Go) trabajé en la plataforma de atención del spa.",
+    "second": "zenit"
+  },
+  {
+    "slug": "asd",
+    "company": "Axolotl Software Dev",
+    "role": "Cofundador",
+    "date": "En formación",
+    "work": "Junto con otros tres ingenieros estoy fundando ASD, un estudio de Chiapas que desarrolla aplicaciones, sitios y sistemas para negocios."
+  },
+  {
+    "slug": "frimeet",
+    "company": "Frimeet",
+    "role": "Refactorización de la plataforma",
+    "date": "May 2026 – Actualidad",
+    "work": "Retomamos el proyecto de 2024 para renovar la app móvil, los servicios de backend y la presencia web."
+  },
+  {
+    "slug": "deskia",
+    "company": "Melius Services",
+    "role": "Estadía industrial · Universidad Politécnica de Chiapas",
+    "date": "31 ago – 9 dic 2026",
+    "work": "Durante 600 horas de estadía trabajé en DeskIA. Migré el backend a TypeScript y desarrollé controles para evitar reservas y cargos duplicados."
+  },
+  {
+    "slug": "notaria-178",
+    "company": "Notaría 178",
+    "role": "Liderazgo técnico y full stack",
+    "date": "2026",
+    "work": "Conecté sucursales al servidor local con Tailscale y separé los permisos de los usuarios de los registros del personal."
+  },
+  {
+    "slug": "vaultdoc",
+    "company": "Torre Chiapas",
+    "role": "Desarrollo backend",
+    "date": "Ago – Oct 2025",
+    "work": "Implementé la autenticación con JWT y el control de acceso por rol para la API de VaultDoc en Go."
+  },
+  {
+    "slug": "geova",
+    "company": "GEOVA",
+    "role": "Liderazgo técnico, backend e IoT",
+    "date": "May – Dic 2025",
+    "work": "Integré sensores con Raspberry Pi y ESP32, trabajé en su calibración y desarrollé servicios para consultar las mediciones en tiempo real."
+  },
+  {
+    "slug": "vixel",
+    "company": "Vixel",
+    "role": "Backend y blockchain",
+    "date": "Oct 2024 – Ene 2025",
+    "work": "Participé en el desarrollo de una plataforma de torneos sobre Vara. El equipo obtuvo el primer lugar nacional y el segundo internacional."
+  },
+  {
+    "slug": "frimeet",
+    "company": "Frimeet",
+    "role": "Backend y DevOps",
+    "date": "Sep – Dic 2024",
+    "work": "Diseñé las bases de datos con PostgreSQL y MongoDB e implementé API REST en JavaScript y Python."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "Hot Yo’dog",
+  "platform": "Web",
+  "order": -5,
+  "cover": "/img/hot-yodog-web.jpg",
+  "color": "#a82924",
+  "summary": "Menú digital para armar un pedido y enviarlo por WhatsApp.",
+  "description": "Una carta interactiva de hot dogs al vapor estilo Tapachula. Cada persona elige los productos, revisa su pedido y decide si pasa a recogerlo o solicita entrega antes de abrir WhatsApp.",
+  "features": [
+    "Selección de productos y cantidades",
+    "Opciones de entrega y recogida",
+    "Consulta de horario y ubicación"
+  ],
+  "tech": ["Astro", "React"],
+  "demo": "https://hot-yodog-menu.vercel.app/",
+  "demoLabel": "Ver menú"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Lextli",
+  "platform": "Móvil",
+  "order": -4,
+  "highlight": 1,
+  "cover": "/img/lextli.webp",
+  "color": "#ffe2ac",
+  "summary": "Inglés sin conexión con juegos inspirados en la lotería mexicana.",
+  "description": "Una app Android para aprender inglés desde el español. Las sesiones funcionan sin conexión y recuperan las palabras que más cuesta recordar. Loti, un ajolote, acompaña las actividades inspiradas en la lotería y las chinampas de Xochimilco.",
+  "features": [
+    "Sesiones de repaso con repetición espaciada",
+    "3,120 entradas de vocabulario en contexto",
+    "Juegos de memoria y 540 preguntas de trivia"
+  ],
+  "tech": ["Flutter", "TypeScript", "Cloudflare Workers", "D1", "Hono"],
+  "gallery": [
+    "/img/lextli.webp",
+    "/img/memoria.webp",
+    "/img/sesion.webp",
+    "/img/lextli-web.jpg"
+  ],
+  "demo": "https://lextli-landing.vercel.app/",
+  "demoLabel": "Ver sitio",
+  "period": "Oct 2026 – Actualidad"
+}

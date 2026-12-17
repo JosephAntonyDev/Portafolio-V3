@@ -1,0 +1,130 @@
+---
+import "@fontsource/anton/latin-400.css";
+import "../style.css";
+import { ArrowUpRight, Menu, X, Download, ArrowUp } from "@lucide/astro";
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+}
+const {
+  title,
+  description = "José Antonio Pinto Aguilar. Ingeniería de software, backend y aplicaciones desde Chiapas, México.",
+  image = "/img/retrato.webp",
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ["/", "Inicio"],
+  ["/proyectos/", "Proyectos"],
+  ["/experiencia/", "Experiencia"],
+  ["/sobre-mi/", "Sobre mí"],
+  ["/contacto/", "Contacto"],
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · José Antonio Pinto Aguilar</title>
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/icon.svg" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#091414" />
+    <meta property="og:title" content={title + " · José Antonio"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body id="top">
+    <a href="#contenido" class="skip">
+      Saltar al contenido
+    </a>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="/">
+          <img src="/icon.svg" width="40" height="36" alt="" />
+          Joseph<span>.</span>
+        </a>
+        <button
+          aria-expanded="false"
+          aria-controls="menu"
+          id="toggle"
+          aria-label="Menú"
+        >
+          <Menu />
+          <X />
+        </button>
+        <nav id="menu" aria-label="Principal">
+          {links.map(([path, label]) => (
+            <a
+              href={path}
+              aria-current={
+                url.pathname === path
+                  ? "page"
+                  : path !== "/" && url.pathname.startsWith(path)
+                    ? "location"
+                    : undefined
+              }
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a href="/cv.pdf" download="Jose-Antonio-Pinto-CV.pdf" class="cv">
+          Descargar CV <Download size={17} />
+        </a>
+      </div>
+    </header>
+    <main id="contenido">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        {url.pathname != "/contacto/" && (
+          <div class="outro">
+            <a href="/contacto/">
+              Hablemos <ArrowUpRight />
+            </a>
+            <a href="mailto:josephantonydev@gmail.com">
+              josephantonydev@gmail.com
+            </a>
+          </div>
+        )}
+        <div class="end">
+          <span>© {new Date().getFullYear()} José Antonio Pinto Aguilar</span>
+          <a href="/certificaciones/">Certificaciones</a>
+          <a href="#top">
+            Volver arriba <ArrowUp size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>("#toggle")!;
+      const menu = document.querySelector("nav")!;
+      function toggle(open: boolean) {
+        menu.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+      }
+      btn.onclick = () => toggle(!menu.classList.contains("open"));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && menu.classList.contains("open")) {
+          toggle(false);
+          btn.focus();
+        }
+      });
+      for (const event of ["click", "focusin"])
+        document.addEventListener(event, (e) => {
+          if (
+            e.target instanceof Node &&
+            !menu.contains(e.target) &&
+            !btn.contains(e.target)
+          )
+            toggle(false);
+        });
+    </script>
+  </body>
+</html>

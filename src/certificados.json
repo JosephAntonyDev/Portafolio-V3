@@ -1,0 +1,212 @@
+[
+  {
+    "titulo": "AWS Academy Graduate — Generative AI Foundations",
+    "fecha": "nov. 2025",
+    "issuer": "Amazon Web Services",
+    "link": "https://www.credly.com/badges/fb4e5840-9c4e-4f29-a0f1-b50588c8dbce",
+    "categoria": "cloud"
+  },
+  {
+    "titulo": "AWS Academy Graduate — Cloud Architecting",
+    "fecha": "mar. 2025",
+    "issuer": "Amazon Web Services",
+    "link": "https://www.credly.com/badges/613fb3e6-1e80-49e2-a0e5-70c49a59e2cb",
+    "categoria": "cloud"
+  },
+  {
+    "titulo": "AWS Academy Graduate — Cloud Developing",
+    "fecha": "dic. 2024",
+    "issuer": "Amazon Web Services",
+    "link": "https://www.credly.com/badges/ec295e5f-e9db-41f8-a946-d22e2394b489",
+    "categoria": "cloud"
+  },
+  {
+    "titulo": "AWS Academy Graduate — Cloud Foundations",
+    "fecha": "nov. 2023",
+    "issuer": "Amazon Web Services",
+    "link": "https://www.credly.com/badges/30f622c6-485d-4e8f-b9e5-48c81bfea5c5",
+    "categoria": "cloud"
+  },
+  {
+    "titulo": "Cyber Threat Management",
+    "fecha": "may. 2026",
+    "issuer": "Cisco",
+    "link": "https://www.credly.com/badges/b721ddb8-ea2c-4eba-8c6b-44c473671b7c",
+    "categoria": "redes"
+  },
+  {
+    "titulo": "Introduction to Cybersecurity",
+    "fecha": "may. 2026",
+    "issuer": "Cisco",
+    "link": "https://www.credly.com/badges/e5527397-063b-45a0-bd96-bd465c7c65a7",
+    "categoria": "redes"
+  },
+  {
+    "titulo": "Networking Basics",
+    "fecha": "mar. 2025",
+    "issuer": "Cisco",
+    "link": "https://www.credly.com/badges/c07fa544-a894-4c99-bf1e-06e6971315c9",
+    "categoria": "redes"
+  },
+  {
+    "titulo": "Operating Systems Basics",
+    "fecha": "sept. 2025",
+    "issuer": "Cisco",
+    "link": "https://www.credly.com/badges/a9357352-030d-4976-8695-ae76032501ea",
+    "categoria": "redes"
+  },
+  {
+    "titulo": "Operating Systems Support",
+    "fecha": "oct. 2025",
+    "issuer": "Cisco",
+    "link": "https://www.credly.com/badges/e06fc620-1a0a-495a-a98c-635e25404075",
+    "categoria": "redes"
+  },
+  {
+    "titulo": "HTML y CSS: ambientes de desarrollo, estructura de archivos y tags",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/html-css-desarrollo-estructura-archivos-tags/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "HTML y CSS: Clases, Posicionamiento y Flexbox",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/html-css-clases-posicionamiento-flexbox/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "HTML y CSS: header, footer y variables CSS",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/html-css-header-footer-variables-css/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "HTML y CSS: trabajando con responsividad y publicación de proyectos",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/html-css-trabajando-responsividad-publicacion-proyectos/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Java: creando tu primera aplicación",
+    "fecha": "dic. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/java-creando-primera-aplicacion/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Java: aplicando la Orientación a Objetos",
+    "fecha": "ene. 2025",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/java-aplicando-orientacion-objetos/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Java: trabajar con listas y colecciones de datos",
+    "fecha": "ene. 2025",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/java-trabajar-listas-colecciones-datos/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Git y GitHub: repositorio, commit y versiones",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/git-github-repositorio-commit-versiones/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Lógica de programación: sumérgete en la programación con JavaScript",
+    "fecha": "jul. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/logica-programacion-sumergete-programacion-javascript/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Lógica de programación: explorar funciones y listas",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/logica-programacion-explorar-funciones-listas/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Prácticando lógica de programación: Challenge Encriptador de texto",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/challenge-encriptador-texto/certificate",
+    "categoria": "desarrollo"
+  },
+  {
+    "titulo": "Aprender a aprender: técnicas para tu autodesarrollo",
+    "fecha": "jun. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/aprender-a-aprender-tecnicas-autodesarrollo/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "ChatGPT: optimizando la calidad de los resultados",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/chatgpt-optimizando-calidad-resultados/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Desarrollo de carrera: demanda del mercado",
+    "fecha": "oct. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/desarrollo-carrera-demanda-mercado/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Emprendimiento: De la idea al plan de negocios",
+    "fecha": "oct. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/emprendimiento-idea-plan-negocios/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Foco: Enfocarse trae más resultados para el día a día",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/foco-habito-dia-a-dia/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Fundamentos de Agilidad: Primeros pasos para la transformación ágil",
+    "fecha": "oct. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/fundamentos-agilidad-primeros-pasos-transformacion-agil/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Hábitos: Ser productivo para cumplir sus metas personales",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/habitos-productivo-metas-personales/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "LinkedIn: Cómo hacer que tu perfil trabaje por ti",
+    "fecha": "ago. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/linkedin-hacer-perfil-trabaje-por-ti/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Propósito profesional: ser el protagonista de tu carrera",
+    "fecha": "oct. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/proposito-profesional-protagonista-carrera/certificate",
+    "categoria": "profesional"
+  },
+  {
+    "titulo": "Transición de carrera: una guía al campo de tecnología",
+    "fecha": "oct. 2024",
+    "issuer": "Alura Latam",
+    "link": "https://app.aluracursos.com/user/joseantoniopintoaguilar/course/transicion-carrera-guia-campo-tecnologia/certificate",
+    "categoria": "profesional"
+  }
+]

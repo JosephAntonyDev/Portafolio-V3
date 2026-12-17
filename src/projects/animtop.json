@@ -1,0 +1,25 @@
+{
+  "name": "AnimTop",
+  "order": 6,
+  "platform": "Web",
+  "cover": "/img/animtop.webp",
+  "color": "#9296ba",
+  "summary": "App web para visualizar diferentes tops de animes, estrenos y tendencias.",
+  "description": "Aplicación web interactiva para explorar los mejores animes, estrenos de temporada y tendencias. Consume APIs externas para mostrar información actualizada con una interfaz moderna y atractiva.",
+  "tech": ["JavaScript", "API REST", "CSS3", "HTML5", "Fetch API", "Angular"],
+  "features": [
+    "Top animes por popularidad y rating",
+    "Calendario de estrenos por temporada",
+    "Búsqueda avanzada con filtros",
+    "Información detallada de cada anime",
+    "Diseño responsive y moderno"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Landing-Page",
+  "demo": "https://animtop.vercel.app/",
+  "gallery": [
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop_itg0s5.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop3_nekpon.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop4_qmgx4o.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779615620/animtop2_ielxaq.png"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "VaultDoc-VD",
+  "order": 2,
+  "platform": "Web",
+  "cover": "/img/vaultdoc.webp",
+  "color": "#68b8aa",
+  "summary": "Plataforma segura para gestión de archivos gubernamentales con análisis de vulnerabilidades.",
+  "description": "En Torre Chiapas trabajé en la seguridad de la API de gestión documental. Implementé autenticación con JWT y separación de permisos por rol en un backend escrito en Go con arquitectura hexagonal.",
+  "tech": [
+    "Go",
+    "PostgreSQL",
+    "JWT",
+    "Docker",
+    "Redis",
+    "Microservices",
+    "gRPC",
+    "Angular"
+  ],
+  "features": [
+    "Encriptación AES-256 de archivos",
+    "Análisis de vulnerabilidades automatizado",
+    "Sistema de permisos granular",
+    "Auditoría y logs de seguridad",
+    "API RESTful documentada"
+  ],
+  "github": "https://github.com/AnabelenScript/VaultDoc-VD",
+  "gallery": []
+}

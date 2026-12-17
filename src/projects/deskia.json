@@ -1,0 +1,18 @@
+{
+  "name": "DeskIA",
+  "platform": "Web",
+  "order": -9,
+  "highlight": 2,
+  "cover": "/img/deskia.svg",
+  "color": "#de5427",
+  "period": "31 ago – 9 dic 2026",
+  "summary": "Gestión hotelera para recepción, reservaciones, caja y limpieza.",
+  "description": "Durante mi estadía industrial en Melius Services migré el backend de JavaScript a TypeScript y lo organicé en 36 módulos con arquitectura hexagonal. Uno de los retos fue impedir que dos solicitudes simultáneas vendieran la misma habitación o cobraran dos veces. Combiné transacciones en PostgreSQL, control de versiones e idempotencia.",
+  "features": [
+    "Reservas individuales y grupales con tarifas por temporada",
+    "Operación de limpieza desde el móvil sin conexión",
+    "Caja, folios y auditoría nocturna",
+    "1,049 pruebas automatizadas del backend en el entorno de pruebas"
+  ],
+  "tech": ["TypeScript", "PostgreSQL", "React", "JavaScript"]
+}

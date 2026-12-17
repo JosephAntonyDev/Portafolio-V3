@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  stages: NonNullable<CollectionEntry<"projects">["data"]["stages"]>;
+  current: string[];
+}
+const { stages, current } = Astro.props;
+---
+
+<div>
+  <h2>Tecnologías por etapa</h2>
+  {stages.map((stage) => (
+    <section>
+      <small>{stage.period}</small>
+      <h3>{stage.title}</h3>
+      <p>{stage.description}</p>
+      <p class="stack">{(stage.tech ?? current).join(" · ")}</p>
+    </section>
+  ))}
+</div>
+<style>
+  section {
+    border-left: 2px solid var(--mint);
+    padding-left: 20px;
+    margin-top: 24px;
+  }
+  h3 {
+    font-size: 1.35rem;
+    margin: 6px 0 10px;
+  }
+  .stack {
+    color: var(--fg);
+    margin-top: 12px;
+    font-weight: 600;
+  }
+</style>

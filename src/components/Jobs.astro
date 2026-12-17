@@ -1,0 +1,37 @@
+---
+import jobs from "../experience.json";
+import { ArrowUpRight } from "@lucide/astro";
+import { getCollection } from "astro:content";
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+const projects = new Map(
+  (await getCollection("projects")).map((p) => [p.id, p.data.name]),
+);
+---
+
+<div class="timeline">
+  {jobs.slice(0, limit).map((j) => (
+    <article class="job">
+      <div>
+        <small>{j.date}</small>
+        <h3>{j.company}</h3>
+      </div>
+      <div>
+        <strong>{j.role}</strong>
+        <p>{j.work}</p>
+        <div class="joblinks">
+          {[j.slug, j.second].map(
+            (slug) =>
+              slug && (
+                <a href={"/proyectos/" + slug + "/"}>
+                  {projects.get(slug)} <ArrowUpRight size={16} />
+                </a>
+              ),
+          )}
+        </div>
+      </div>
+    </article>
+  ))}
+</div>

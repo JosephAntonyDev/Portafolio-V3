@@ -1,0 +1,20 @@
+{
+  "name": "Encriptador de Texto",
+  "order": 8,
+  "platform": "Web",
+  "cover": "/img/encriptador.webp",
+  "color": "#99bcca",
+  "summary": "Herramienta de encriptación y desencriptación de texto desarrollada en Alura Oracle.",
+  "description": "Ejercicio de Oracle Next Education para practicar manipulación de texto en JavaScript. Permite transformar un mensaje, copiarlo y recuperar el texto original.",
+  "tech": ["JavaScript", "HTML5", "CSS3", "Responsive Design"],
+  "features": [
+    "Encriptación de mensajes de texto",
+    "Desencriptación instantánea",
+    "Copiar al portapapeles",
+    "Interfaz intuitiva y limpia",
+    "100% responsive"
+  ],
+  "github": "https://github.com/JosephAntonyDev/Challenge_oracle_grupo7",
+  "demo": "https://josephantonydev.github.io/Challenge_oracle_grupo7/",
+  "gallery": []
+}

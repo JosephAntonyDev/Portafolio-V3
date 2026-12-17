@@ -1,0 +1,17 @@
+{
+  "name": "El Chiapas Sonora",
+  "platform": "Web",
+  "order": -1,
+  "cover": "/img/chiapa-web.jpg",
+  "color": "#125254",
+  "summary": "Carta de mariscos con pedidos por WhatsApp en Tuxtla Gutiérrez.",
+  "description": "Menú para consultar ceviches, tostadas y aguachiles desde el teléfono. La página combina la carta del restaurante con los horarios y una versión pensada para imprimir o compartir.",
+  "features": [
+    "Carta por categorías",
+    "Indicación de horario de atención",
+    "Acceso a pedidos por WhatsApp"
+  ],
+  "tech": ["Astro", "TypeScript"],
+  "demo": "https://elchiapasonora.vercel.app/",
+  "demoLabel": "Ver carta"
+}

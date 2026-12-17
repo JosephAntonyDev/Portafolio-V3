@@ -1,0 +1,45 @@
+---
+import { Copy } from "@lucide/astro";
+import Layout from "../components/Layout.astro";
+import Portrait from "../components/Portrait.astro";
+import Social from "../components/Social.astro";
+---
+
+<Layout title="Contacto">
+  <div class="wrap bio">
+    <div>
+      <div class="eyebrow">Contacto</div>
+      <h1>
+        ¿Trabajamos
+        <br />
+        <em>juntos?</em>
+      </h1>
+      <p>Cuéntame qué quieres construir o qué perfil buscas para tu equipo.</p>
+      <p class="info">
+        <a href="mailto:josephantonydev@gmail.com">josephantonydev@gmail.com</a>
+      </p>
+      <div class="actions">
+        <a class="cta" href="mailto:josephantonydev@gmail.com">
+          Enviar correo ↗
+        </a>
+        <Social />
+        <button id="copy" aria-label="Copiar correo" class="round">
+          <Copy size={21} />
+        </button>
+      </div>
+      <p id="notice" role="status"></p>
+    </div>
+    <Portrait />
+  </div>
+</Layout>
+<script>
+  document.querySelector<HTMLButtonElement>("#copy")!.onclick = async () => {
+    const msg = document.querySelector<HTMLElement>("#notice")!;
+    try {
+      await navigator.clipboard.writeText("josephantonydev@gmail.com");
+      msg.textContent = "Correo copiado.";
+    } catch {
+      msg.textContent = "Selecciona la dirección para copiarla manualmente.";
+    }
+  };
+</script>

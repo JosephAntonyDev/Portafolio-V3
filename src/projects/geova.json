@@ -1,0 +1,45 @@
+{
+  "name": "GEOVA",
+  "order": 3,
+  "platform": "Web",
+  "cover": "/img/geova.webp",
+  "color": "#93b4d1",
+  "summary": "Sistema inteligente de medición y análisis para proyectos de ingeniería civil con IoT.",
+  "description": "Sistema inteligente de medición y análisis para proyectos de ingeniería civil. Utiliza sensores IoT con Raspberry Pi y ESP32 para recopilar datos en tiempo real, procesarlos con Python y visualizarlos en dashboards interactivos.",
+  "tech": [
+    "Go",
+    "Python",
+    "Raspberry Pi",
+    "ESP32",
+    "FastAPI",
+    "PostgreSQL",
+    "RabbitMQ",
+    "Angular",
+    "Docker",
+    "WebSockets"
+  ],
+  "features": [
+    "Monitoreo en tiempo real con IoT",
+    "Dashboard de visualización de datos",
+    "Alertas automáticas configurables",
+    "Exportación de reportes PDF",
+    "API para integración externa"
+  ],
+  "github": "https://github.com/AnabelenScript/Geova_Frontend",
+  "demo": "https://geova-frontend-two.vercel.app/",
+  "gallery": [
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779014412/Geova_bmiwj1.jpg",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215048/Geova_2_jhkyfw.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215048/Geova_3_tkcdfs.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215048/Geova_4_ridvjo.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215050/Geova_7_rj254d.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215050/Geova_8_p5y9ds.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215051/Geova_9_zx22zm.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215051/Geova_10_fpzjwv.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215053/Geova_11_jirmrw.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215053/Geova_12_xyxcqq.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215054/Geova_13_qmdo9q.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215049/Geova_5_djna1m.png",
+    "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1779215049/Geova_6_n9v8si.png"
+  ]
+}

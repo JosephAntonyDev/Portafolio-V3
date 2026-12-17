@@ -1,0 +1,16 @@
+{
+  "name": "Posú",
+  "platform": "Web",
+  "order": -2,
+  "cover": "/img/posu.jpg",
+  "color": "#fad1da",
+  "summary": "Una cabina de fotos para crear tiras en pareja desde dos dispositivos.",
+  "description": "Cada persona toma sus propias fotos. La primera comparte una invitación y la segunda completa la tira desde su dispositivo. Los recuerdos se pueden organizar en álbumes en el navegador.",
+  "features": [
+    "Captura desde la cámara del navegador",
+    "Invitaciones para completar una sesión a distancia",
+    "Colecciones y álbumes locales"
+  ],
+  "tech": ["React", "TypeScript", "Cloudflare Workers", "D1", "Vue"],
+  "period": "Dic 2026"
+}

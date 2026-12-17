@@ -1,0 +1,145 @@
+---
+import Layout from "../components/Layout.astro";
+import Portrait from "../components/Portrait.astro";
+import Social from "../components/Social.astro";
+import Tile from "../components/Tile.astro";
+import Jobs from "../components/Jobs.astro";
+import { ArrowUpRight, ArrowRight, MapPin } from "@lucide/astro";
+import {
+  siGo,
+  siKotlin,
+  siTypescript,
+  siFlutter,
+  siDocker,
+  siReact,
+  siPython,
+  siJavascript,
+  siPostgresql,
+  siRust,
+} from "simple-icons";
+import { getCollection } from "astro:content";
+const picks = (await getCollection("projects"))
+  .filter((p) => p.data.highlight != null)
+  .sort((a, b) => a.data.highlight! - b.data.highlight!);
+---
+
+<Layout title="Ingeniero de software">
+  <section class="hero">
+    <div class="wrap splash">
+      <div class="pitch">
+        <div class="eyebrow">Ingeniero de software</div>
+        <h1>
+          José Antonio <em>Pinto Aguilar</em>
+        </h1>
+        <p>
+          Desarrollo sistemas para hoteles y spas en Melius Services. Cofundador
+          de Axolotl Software Dev.
+        </p>
+        <div class="actions">
+          <a class="cta" href="/proyectos/">
+            Ver proyectos <ArrowUpRight size={21} />
+          </a>
+          <Social />
+        </div>
+      </div>
+      <Portrait />
+      <span class="place">
+        <MapPin size={16} /> Chiapas, México
+      </span>
+    </div>
+  </section>
+  <div class="tech">
+    <div class="wrap">
+      {[
+        siGo,
+        siTypescript,
+        siKotlin,
+        siFlutter,
+        siRust,
+        siPostgresql,
+        siDocker,
+        siReact,
+        siPython,
+        siJavascript,
+      ].map((icon) => (
+        <span
+          class:list={{
+            compact: [siGo, siTypescript, siPython, siJavascript].includes(
+              icon,
+            ),
+          }}
+          aria-label={icon.title}
+          title={icon.title}
+          role="img"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d={icon.path} />
+          </svg>
+          {![siGo, siTypescript, siPython, siJavascript].includes(icon) && (
+            <b>{icon.title}</b>
+          )}
+        </span>
+      ))}
+    </div>
+  </div>
+  <div class="wrap block">
+    <div class="sectionTop">
+      <h2>
+        Proyectos <em>destacados</em>
+      </h2>
+      <a href="/proyectos/">
+        Ver todos <ArrowRight size={19} />
+      </a>
+    </div>
+    <div class="grid">
+      {picks.map((project) => (
+        <Tile project={project} />
+      ))}
+    </div>
+  </div>
+  <div class="wrap block">
+    <div class="sectionTop">
+      <h2>Experiencia</h2>
+      <a href="/experiencia/">
+        Ver trayectoria <ArrowRight size={19} />
+      </a>
+    </div>
+    <Jobs limit={2} />
+  </div>
+</Layout>
+<style>
+  @media (max-width: 1100px) {
+    .tech .wrap {
+      grid-template-columns: repeat(2, 1fr) repeat(6, 2fr) repeat(2, 1fr);
+    }
+    .tech span:not(.compact) {
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+    }
+    .tech span:not(.compact) b {
+      display: block;
+    }
+    .tech .compact svg {
+      height: 2rem;
+    }
+  }
+  @media (max-width: 700px) {
+    .tech .wrap {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .tech span:nth-child(2) {
+      grid-area: 2/1;
+    }
+    .tech span:nth-child(9) {
+      grid-area: 1/5;
+    }
+    .tech span:not(.compact) {
+      font-size: clamp(0.6rem, 2.65vw, 0.8rem);
+    }
+    .tech .compact:first-child svg {
+      width: 100%;
+      max-width: 44px;
+    }
+  }
+</style>

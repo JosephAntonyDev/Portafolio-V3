@@ -1,0 +1,17 @@
+{
+  "name": "Zénit Spa",
+  "platform": "Web",
+  "order": -8,
+  "cover": "/img/zenit-web.jpg",
+  "color": "#c29a72",
+  "summary": "Spa Go, la plataforma de Melius Services para gestionar la agenda y la atención del spa.",
+  "description": "En Melius Services trabajé en Spa Go, también conocido como Zénit. El proyecto conecta el panel del personal con la atención a visitantes a través de un chat integrado. La página pública presenta los tratamientos y permite iniciar una reservación.",
+  "features": [
+    "Agenda de citas y gestión de cabinas",
+    "Panel operativo para el personal",
+    "Chat público con actualizaciones en tiempo real"
+  ],
+  "tech": ["React", "TypeScript", "Socket.IO", "PostgreSQL"],
+  "demo": "https://zenitspa.net/",
+  "demoLabel": "Ver sitio público"
+}
