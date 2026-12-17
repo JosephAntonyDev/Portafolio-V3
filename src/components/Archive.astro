@@ -1,5 +1,12 @@
 ---
-import { ChevronLeft, ChevronRight } from "@lucide/astro";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  SearchX,
+  RotateCcw,
+  X,
+} from "@lucide/astro";
 interface Props {
   categories: string[];
   label: string;
@@ -29,16 +36,50 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
         </button>
       ))}
     </div>
-    <input
-      type="search"
-      placeholder={label}
-      aria-label={label}
-      maxlength="90"
-    />
+    <div class="search-box" role="search">
+      <Search size={20} aria-hidden="true" />
+      <input
+        type="search"
+        placeholder={label}
+        aria-label={label}
+        maxlength="90"
+        autocomplete="off"
+        spellcheck="false"
+        enterkeyhint="search"
+        aria-keyshortcuts="/"
+        aria-describedby="search-help"
+      />
+      <kbd aria-hidden="true">/</kbd>
+      <button
+        type="button"
+        class="clear-query"
+        aria-label="Borrar búsqueda"
+        hidden
+      >
+        <X size={18} />
+      </button>
+      <span id="search-help">
+        Escribe un nombre aproximado. Intro lleva al primer resultado y Escape
+        limpia la búsqueda.
+      </span>
+    </div>
   </div>
-  <p id="results" role="status" aria-atomic="true">
-    {count} resultados · Página {page} de {total}
-  </p>
+  <div class="feedback">
+    <p id="results" role="status" aria-atomic="true">
+      {count} resultados · Página {page} de {total}
+    </p>
+    <button class="suggest" hidden>
+      ¿Buscabas <strong></strong>?
+    </button>
+  </div>
+  <div class="empty" hidden>
+    <SearchX size={32} aria-hidden="true" />
+    <h2>Sin coincidencias</h2>
+    <p></p>
+    <button class="reset">
+      <span>Restablecer filtros</span> <RotateCcw size={16} />
+    </button>
+  </div>
   <slot />
   <div
     role="navigation"
@@ -79,6 +120,7 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
   </div>
 </div>
 <script>
+  import { indexEntry, searchQuery } from "../search";
   const archive = document.querySelector<HTMLElement>("#archive")!;
   const size = Number(archive.dataset.size),
     base = archive.dataset.base!;
@@ -92,8 +134,25 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
   const pager = archive.querySelector<HTMLElement>(".pager")!;
   const links = Array.from(pager.querySelectorAll<HTMLAnchorElement>("a"));
   const status = archive.querySelector<HTMLElement>("#results")!;
-  const normalize = (s: string) =>
-    s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const clear = archive.querySelector<HTMLButtonElement>(".clear-query")!;
+  const suggestion = archive.querySelector<HTMLButtonElement>(".suggest")!;
+  const empty = archive.querySelector<HTMLElement>(".empty")!;
+  const reset = empty.querySelector("button")!;
+  let keepQuery = false;
+  const results = items.map((el) => {
+    const title = el.querySelector("h2,strong")!.textContent!.trim();
+    const tags = [
+      ...(el.dataset.item || "").split("|"),
+      ...(el.dataset.tech || "").split("|"),
+    ];
+    const index = indexEntry(
+      title,
+      tags,
+      el.dataset.search || el.textContent || "",
+    );
+    return { el, index };
+  });
+  let first: HTMLAnchorElement | null = null;
   let category = "",
     page = 1;
   function urlFor(n: number) {
@@ -106,33 +165,85 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
     return url;
   }
   function render(target: number) {
-    const term = normalize(query.value.trim());
-    const matches = items.filter(
-      (el) =>
-        (!category || el.dataset.item?.split("|").includes(category)) &&
-        normalize(el.dataset.search || el.textContent || "").includes(term),
-    );
+    const score = searchQuery(query.value);
+    const ranked = results.flatMap(({ el, index }) => {
+      const hit = score(index);
+      return hit ? [{ el, index, ...hit }] : [];
+    });
+    const hits = ranked
+      .filter(
+        ({ el }) => !category || el.dataset.item?.split("|").includes(category),
+      )
+      .sort((a, b) => b.score - a.score);
+    const matches = hits.map((h) => h.el);
+    clear.hidden = !query.value;
+    suggestion.hidden = !hits[0]?.approximate;
+    if (!suggestion.hidden)
+      suggestion.querySelector("strong")!.textContent = hits[0].index.title;
+    empty.hidden = !!matches.length;
+    if (!empty.hidden) {
+      empty.querySelector("p")!.textContent = ranked.length
+        ? "Hay coincidencias en otras categorías."
+        : "Prueba con menos palabras o revisa la ortografía.";
+      keepQuery = ranked.length > 0;
+      reset.querySelector("span")!.textContent = keepQuery
+        ? "Buscar en todas "
+        : "Restablecer filtros ";
+    }
     const total = Math.ceil(matches.length / size);
     page = Math.max(1, Math.min(target, total));
-    const visible = new Set(matches.slice((page - 1) * size, page * size));
-    items.forEach((el) => (el.hidden = !visible.has(el)));
+    const slice = matches.slice((page - 1) * size, page * size);
+    const visible = new Set(slice);
+    // Keep keyboard and reading order identical to the ranked list.
+    for (const el of items) {
+      const hide = !visible.has(el);
+      if (el.hidden !== hide) el.hidden = hide;
+    }
+    for (let i = slice.length - 2; i >= 0; i--) {
+      const node = slice[i],
+        next = slice[i + 1];
+      if (node.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_PRECEDING)
+        next.before(node);
+    }
+    const top = slice[0];
+    first = top?.matches("a")
+      ? (top as HTMLAnchorElement)
+      : (top?.querySelector<HTMLAnchorElement>("a") ?? null);
+    if (
+      query.value.trim() &&
+      top &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      top !== archive.querySelector(".leading")
+    ) {
+      top.animate(
+        [
+          { opacity: 0.65, transform: "translateY(4px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 180, easing: "ease-out" },
+      );
+    }
+    archive.querySelector(".leading")?.classList.remove("leading");
+    if (query.value.trim()) top?.classList.add("leading");
     filters.forEach((b) =>
       b.setAttribute("aria-pressed", String(category === b.dataset.category)),
     );
     pager.hidden = total < 2;
-    links.forEach((a) => {
-      const n = Number(a.dataset.n) || (a.id === "prev" ? page - 1 : page + 1);
-      a.hidden = !!a.dataset.n && n > total;
-      if (n < 1 || n > total) {
-        a.removeAttribute("href");
-        a.setAttribute("aria-disabled", "true");
-      } else {
-        a.href = urlFor(n).href;
-        a.removeAttribute("aria-disabled");
-      }
-      if (n === page) a.setAttribute("aria-current", "page");
-      else a.removeAttribute("aria-current");
-    });
+    if (!pager.hidden)
+      links.forEach((a) => {
+        const n =
+          Number(a.dataset.n) || (a.id === "prev" ? page - 1 : page + 1);
+        a.hidden = !!a.dataset.n && n > total;
+        if (n < 1 || n > total) {
+          a.removeAttribute("href");
+          a.setAttribute("aria-disabled", "true");
+        } else {
+          a.href = urlFor(n).href;
+          a.removeAttribute("aria-disabled");
+        }
+        if (n === page) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
+      });
     status.textContent = matches.length
       ? matches.length +
         (matches.length === 1 ? " resultado" : " resultados") +
@@ -140,7 +251,7 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
         page +
         " de " +
         total
-      : "Sin resultados. Prueba otra búsqueda o cambia el filtro.";
+      : "0 resultados";
   }
   function update(replace = false) {
     render(1);
@@ -167,7 +278,228 @@ const href = (n: number) => (n === 1 ? base : base + "pagina/" + n + "/");
         update();
       }),
   );
-  query.oninput = () => update(true);
+  function apply(value: string) {
+    query.value = value;
+    update(true);
+    query.focus();
+  }
+  clear.onclick = () => apply("");
+  suggestion.onclick = () =>
+    apply(suggestion.querySelector("strong")!.textContent!);
+  reset.onclick = () => {
+    category = "";
+    apply(keepQuery ? query.value : "");
+  };
+  query.oninput = (e) => {
+    if (!(e as InputEvent).isComposing) update(true);
+  };
+  query.addEventListener("compositionend", () => update(true));
+  query.onkeydown = (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      if (query.value) apply("");
+      else query.blur();
+    } else if (e.key === "Enter" && first) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key !== "/" ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey ||
+      e.isComposing ||
+      (e.target instanceof HTMLElement &&
+        e.target.closest("input,textarea,[contenteditable]"))
+    )
+      return;
+    e.preventDefault();
+    query.focus();
+    query.select();
+  });
   window.addEventListener("popstate", restore);
   restore();
 </script>
+<style>
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    position: relative;
+    border: 1px solid #46625f;
+    border-radius: 16px;
+    background: #101e1e;
+    color: var(--soft);
+    width: clamp(335px, 32vw, 460px);
+    padding: 0 6px 0 17px;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      box-shadow 0.2s;
+  }
+  .search-box:hover {
+    border-color: #78a19b;
+  }
+  .search-box:focus-within {
+    border-color: var(--mint);
+    color: var(--mint);
+    background: #102524;
+    box-shadow: 0 0 0 4px #63efd117;
+  }
+  .search-box input {
+    min-width: 0;
+    flex: 1;
+    min-height: 52px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+  }
+  .search-box input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .search-box:has(input:not(:placeholder-shown)) kbd {
+    display: none;
+  }
+  .search-box kbd {
+    font: 600 14px/26px monospace;
+    text-align: center;
+    border: 1px solid #49645f;
+    border-radius: 7px;
+    width: 27px;
+    margin: 0 9px;
+    color: var(--soft);
+  }
+  .clear-query {
+    width: 44px;
+    border-radius: 12px;
+  }
+  .clear-query:hover {
+    background: #25423f;
+  }
+  #search-help {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .filters button {
+    position: relative;
+    border: 0;
+    min-height: 46px;
+    font-weight: 600;
+    color: var(--soft);
+  }
+  .filters button:after {
+    content: "";
+    height: 3px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--mint);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .filters button[aria-pressed="true"],
+  .filters button:hover {
+    color: var(--mint);
+  }
+  .filters button[aria-pressed="true"]:after {
+    transform: scaleX(1);
+  }
+  .feedback {
+    display: flex;
+    align-items: center;
+    gap: 8px 24px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-height: 66px;
+    padding: 10px 0;
+  }
+  #results {
+    padding: 0;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .suggest {
+    gap: 4px;
+    display: inline-block;
+    text-align: left;
+    color: var(--soft);
+    overflow-wrap: anywhere;
+  }
+  .suggest strong,
+  .empty button {
+    color: var(--mint);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .empty {
+    padding: clamp(32px, 5vw, 70px) 20px;
+    border-block: 1px solid var(--line);
+    text-align: center;
+    color: var(--mint);
+  }
+  .empty h2 {
+    margin: 14px auto 10px;
+    color: var(--fg);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+  }
+  .empty p {
+    margin: 0 auto 14px;
+    text-wrap: balance;
+  }
+  #archive :global(.leading h2),
+  #archive :global(.leading strong) {
+    color: var(--mint);
+  }
+  @media (max-width: 950px) {
+    .tools {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 12px;
+    }
+    .search-box {
+      width: 100%;
+    }
+    .filters {
+      justify-content: flex-start;
+    }
+  }
+  @media (max-width: 540px) {
+    .filters {
+      gap: 0 14px;
+    }
+    .search-box {
+      gap: 8px;
+      padding-left: 12px;
+    }
+    .search-box input {
+      font-size: 1rem;
+    }
+    .feedback {
+      min-height: 56px;
+      gap: 0;
+    }
+    .suggest {
+      width: 100%;
+    }
+  }
+  @media (pointer: coarse), (max-width: 540px) {
+    kbd {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search-box,
+    .filters button:after {
+      transition: none;
+    }
+  }
+</style>

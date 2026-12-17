@@ -16,12 +16,10 @@ const { id, data: p } = project;
 <article
   hidden={hidden}
   data-item={[p.platform, ...(p.also ?? [])].join("|")}
-  data-search={[
-    p.name,
-    p.summary,
-    ...p.tech,
-    ...(p.stages ?? []).flatMap((s) => s.tech ?? []),
-  ].join(" ")}
+  data-search={p.summary}
+  data-tech={[...p.tech, ...(p.stages ?? []).flatMap((s) => s.tech ?? [])].join(
+    "|",
+  )}
 >
   <a class="tile" href={"/proyectos/" + id + "/"}>
     <Cover project={project} tile priority={priority} />

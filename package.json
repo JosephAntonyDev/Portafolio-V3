@@ -7,7 +7,7 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node verify.mjs",
+    "test": "node search.test.mjs && node verify.mjs",
     "predev": "node images.mjs",
     "prebuild": "node images.mjs",
     "precheck": "node images.mjs",
