@@ -1,7 +1,7 @@
 {
   "name": "Hot Yo’dog",
   "platform": "Web",
-  "order": -5,
+  "order": 2,
   "cover": "/img/hot-yodog-web.jpg",
   "color": "#a82924",
   "summary": "Menú digital para armar un pedido y enviarlo por WhatsApp.",

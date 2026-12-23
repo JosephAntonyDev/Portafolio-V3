@@ -1,6 +1,6 @@
 {
   "name": "VaultDoc-VD",
-  "order": 2,
+  "order": -5,
   "platform": "Web",
   "cover": "/img/vaultdoc.webp",
   "color": "#68b8aa",

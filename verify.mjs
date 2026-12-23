@@ -11,6 +11,8 @@ for (const project of projects) {
 for (const name of files) {
   const html = readFileSync("dist/" + name, "utf8");
   assert.match(html, /<h1[ >]/, name);
+  assert.doesNotMatch(html, /<link[^>]*rel="stylesheet"/, name);
+  assert.ok(html.includes("--mint:"), name + " sin estilos integrados");
   for (const [, link] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const path = link.split(/[?#]/)[0];
     assert.ok(

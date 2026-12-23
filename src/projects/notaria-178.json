@@ -1,8 +1,8 @@
 {
   "name": "Notaría 178",
-  "order": 0,
+  "order": -7,
   "platform": "Web",
-  "cover": "/img/notaria-178.webp",
+  "cover": "https://res.cloudinary.com/dahkwcslh/image/upload/f_auto,q_auto,w_1200/v1778213844/n01_w0hdn0.png",
   "color": "#d5b6a4",
   "summary": "Sistema de gestión notarial que permite trabajar desde distintas sucursales mediante una red privada.",
   "description": "La notaría necesitaba dar acceso remoto a un servidor local. Con Tailscale, el personal puede conectarse desde otras sucursales. El sistema distingue las cuentas de acceso de los registros de empleados para administrar sus permisos por separado.",

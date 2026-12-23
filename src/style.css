@@ -176,7 +176,6 @@ nav a[aria-current]:after {
   width: 54%;
   z-index: 1;
 }
-.eyebrow,
 small,
 .place,
 .label {
@@ -187,17 +186,45 @@ small,
   text-transform: uppercase;
   color: var(--mint);
 }
-.eyebrow,
 .place {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.eyebrow:before {
+/* Rótulo cortado con la inclinación de la J del logotipo (13 de base por 29 de
+   alto), sobre la misma trama de puntos que rodea el retrato. */
+.eyebrow {
+  --tall: 2.1em;
+  --lean: calc(var(--tall) * 13 / 29);
+  --cut: polygon(
+    var(--lean) 0,
+    100% 0,
+    calc(100% - var(--lean)) 100%,
+    0 100%
+  );
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  height: var(--tall);
+  padding-inline: calc(var(--lean) + 0.35em);
+  font: 400 clamp(1.05rem, 1.35vw, 1.35rem) / var(--tall) var(--display);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--bg);
+}
+.eyebrow:before,
+.eyebrow:after {
   content: "";
-  width: 36px;
-  height: 2px;
-  background: currentColor;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: var(--cut);
+  background: var(--mint);
+}
+.eyebrow:before {
+  inset: 0.42em -2.6em -0.42em 0.5em;
+  background: radial-gradient(var(--mint) 1.3px, transparent 1.7px) 0 0/6px 6px;
+  mask-image: linear-gradient(90deg, #000 55%, transparent);
 }
 h1,
 h2,
@@ -570,6 +597,9 @@ footer {
 .bio h1,
 .story h1 {
   margin: 18px 0 24px;
+}
+.eyebrow + h1 {
+  margin-top: calc(0.3em + 14px);
 }
 .intro + .timeline {
   margin-top: 14px;
@@ -1109,6 +1139,17 @@ li::marker {
   }
   .pitch {
     animation: enter 0.4s ease-out;
+  }
+  .eyebrow:after {
+    animation: slash 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .eyebrow:before {
+    animation: enter 0.5s 0.15s ease-out backwards;
+  }
+  @keyframes slash {
+    from {
+      clip-path: polygon(var(--lean) 0, var(--lean) 0, 0 100%, 0 100%);
+    }
   }
   @keyframes enter {
     from {

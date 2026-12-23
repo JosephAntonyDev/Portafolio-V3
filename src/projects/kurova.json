@@ -1,7 +1,7 @@
 {
   "name": "Kurova",
   "platform": "Móvil",
-  "order": -7,
+  "order": 0,
   "cover": "/img/kurova-web.jpg",
   "color": "#243766",
   "period": "En desarrollo",
