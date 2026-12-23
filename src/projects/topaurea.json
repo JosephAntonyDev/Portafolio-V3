@@ -1,0 +1,19 @@
+{
+  "name": "Topáurea",
+  "platform": "Web",
+  "order": -7.5,
+  "cover": "/img/topaurea.png",
+  "color": "#29233a",
+  "period": "En desarrollo",
+  "summary": "Crea y comparte rankings de tus personajes, videojuegos, películas y series favoritos.",
+  "description": "En Topáurea puedes ordenar tus favoritos, compartir tus listas y explorar los rankings que otras personas hacen públicos. La aplicación sigue en desarrollo.",
+  "features": [
+    "Rankings personales por categoría",
+    "Fichas de personajes y obras",
+    "Enlaces para compartir listas",
+    "Consulta de rankings públicos"
+  ],
+  "tech": [],
+  "demo": "https://topaurea.josephantony.dev/",
+  "demoLabel": "Explorar Topáurea"
+}

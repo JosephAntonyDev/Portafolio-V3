@@ -12,5 +12,7 @@
     "Colecciones y álbumes locales"
   ],
   "tech": ["React", "TypeScript", "Cloudflare Workers", "D1", "Vue"],
+  "demo": "https://posu.posu-support.workers.dev/",
+  "demoLabel": "Abrir Posú",
   "period": "Dic 2026"
 }
