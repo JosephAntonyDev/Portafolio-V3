@@ -19,6 +19,7 @@ Duplica un JSON de src/projects y usa un nombre corto en minúsculas con guiones
 - Usa highlight solo para la selección de inicio. Los valores se ordenan de menor a mayor. La portada está diseñada para tres destacados.
 - La experiencia se gestiona por separado en src/experience.json en orden cronológico inverso. El campo slug enlaza cada registro con un proyecto.
 - period registra el periodo del proyecto. demoLabel distingue una presentación pública de una demostración. Omite demo o github cuando no haya un enlace público.
+- landing agrega la página de venta cuando el proyecto tiene también una demo.
 - gallery admite imágenes locales o de Cloudinary. Revisa los datos visibles antes de publicar capturas.
 - Las certificaciones viven en src/certificados.json y el currículum en public/cv.pdf.
 

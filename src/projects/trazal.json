@@ -15,6 +15,7 @@
   "tech": ["C#", "WPF", ".NET Framework", "SQLite", "TypeScript"],
   "demo": "https://trazal-demo.trazaldev.workers.dev/",
   "demoLabel": "Explorar prototipo",
+  "landing": "https://trazal.trazaldev.workers.dev/",
   "period": "Oct 2026 – Actualidad",
   "captions": ["Sitio web"],
   "gallery": ["/img/trazal-web.jpg"]

@@ -31,6 +31,7 @@ export const collections = {
       demoLabel: z.string().optional(),
       related: z.object({ slug: z.string(), label: z.string() }).optional(),
       demo: z.url().optional(),
+      landing: z.url().optional(),
       galleryLayout: z.object({
         mobile: z.boolean().optional(),
         wide: z.array(z.number().int().positive()).optional(),

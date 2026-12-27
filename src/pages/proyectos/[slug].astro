@@ -36,6 +36,7 @@ const { data: p } = project;
               {p.demoLabel ?? "Ver demostración"} ↗
             </a>
           )}
+          {p.landing && <a href={p.landing}>Visitar la landing ↗</a>}
           {p.related && (
             <a href={"/proyectos/" + p.related.slug + "/"}>
               {p.related.label} →
