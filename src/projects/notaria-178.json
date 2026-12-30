@@ -24,7 +24,9 @@
     "Control de acceso y autenticación avanzado",
     "Acceso remoto seguro entre sucursales"
   ],
-  "demo": "https://josephantonydev.github.io/NotarIACloud/",
+  "demo": "https://notaria-mockup.alitzelkokoro.workers.dev/login",
+  "demoLabel": "Probar demo",
+  "landing": "https://notariacloud.alitzelkokoro.workers.dev/",
   "captions": [
     "Acceso",
     "Panel de control",
