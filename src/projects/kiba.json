@@ -1,0 +1,28 @@
+{
+  "name": "KIBA",
+  "order": 6.5,
+  "platform": "Web",
+  "also": ["Backend"],
+  "cover": "/img/kiba.webp",
+  "color": "#f4692b",
+  "summary": "Torneos, ligas y sorteos para clanes de videojuegos, con resultados en vivo.",
+  "description": "KIBA ayuda a los clanes de videojuegos a organizar torneos, ligas y sorteos de hasta 50 participantes. Cada evento puede publicarse o compartirse con un enlace para seguir los resultados en vivo sin iniciar sesión. Una API propia calcula y guarda los resultados.",
+  "tech": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Hono",
+    "Cloudflare Workers",
+    "Cloudflare D1",
+    "Firebase Auth"
+  ],
+  "features": [
+    "Eliminación directa, liga por puntos y formato mixto",
+    "Sorteos con ruleta y premios por lugar",
+    "Resultados en vivo mediante un enlace",
+    "Eventos públicos o privados",
+    "Clanes con perfil e invitaciones"
+  ],
+  "demo": "https://kiba.josephantonydev.workers.dev/",
+  "gallery": []
+}
