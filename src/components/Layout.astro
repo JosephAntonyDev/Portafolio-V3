@@ -148,7 +148,7 @@ const links = [
           </div>
         )}
         <div class="end">
-          <span>© {new Date().getFullYear()} José Antonio Pinto Aguilar</span>
+          <span>© <span id="year">{new Date().getFullYear()}</span> José Antonio Pinto Aguilar</span>
           <a href="/certificaciones/">Certificaciones</a>
           <a href="#top">
             Volver arriba <ArrowUp size={16} />
@@ -157,6 +157,10 @@ const links = [
       </div>
     </footer>
     <script>
+      // El HTML es estático: sin esto, el año se queda en el del último despliegue.
+      document.querySelector("#year")!.textContent = String(
+        new Date().getFullYear(),
+      );
       // Validate only cached navigations. Never interrupt an active search.
       window.addEventListener("pageshow", async (event) => {
         const nav = performance.getEntriesByType("navigation")[0] as
